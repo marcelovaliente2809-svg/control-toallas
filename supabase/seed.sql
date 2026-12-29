@@ -1,0 +1,3 @@
+-- Datos de prueba SOLO para el Supabase local (`supabase db reset`). No se ejecuta con `db push`.
+-- Los catálogos reales (tipos de toalla y causas) están en la migración 20261226000006.
+-- Los usuarios de prueba por rol se agregan en la fase 1 junto con los tests pgTAP completos.
