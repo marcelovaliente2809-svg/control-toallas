@@ -47,7 +47,10 @@ export function FilaUsuario({ id, email, nombre, rol, activo, creado, esYo }: Pr
         <input type="hidden" name="nombre" value={nombre} />
         <div className="flex flex-wrap items-center gap-3">
           <label className="sr-only" htmlFor={`rol-${id}`}>Rol de {nombre}</label>
+          {/* key: React ignora un defaultValue nuevo en <select> y al terminar la acción
+              reinicia el formulario al valor montado. Se vuelve a montar con el rol guardado. */}
           <select
+            key={rol}
             id={`rol-${id}`}
             name="rol"
             defaultValue={rol}

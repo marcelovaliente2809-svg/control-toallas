@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { Rol } from "@/lib/dominio/roles";
 
-type Enlace = { href: string; etiqueta: string; icono: "inicio" | "usuarios" };
+type Enlace = { href: string; etiqueta: string; icono: keyof typeof ICONOS };
 
 const ICONOS = {
   inicio: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10",
+  registrar: "M12 8v8M8 12h8M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
+  movimientos: "M7 4 4 7l3 3M4 7h13M17 14l3 3-3 3M20 17H7",
+  catalogos: "M4 6h16M4 12h16M4 18h10",
   usuarios: "M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-3A3.5 3.5 0 0 0 6 17.5V19M11 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm9 8v-1.2a3 3 0 0 0-2.2-2.9M16 5.2a3 3 0 0 1 0 5.6",
 } as const;
 
@@ -18,12 +22,19 @@ function Icono({ nombre }: { nombre: Enlace["icono"] }) {
   );
 }
 
-export function Navegacion({ esAdmin, disposicion }: { esAdmin: boolean; disposicion: "lateral" | "inferior" }) {
+export function Navegacion({ rol, disposicion }: { rol: Rol; disposicion: "lateral" | "inferior" }) {
   const ruta = usePathname();
 
   const enlaces: Enlace[] = [
     { href: "/", etiqueta: "Inicio", icono: "inicio" },
-    ...(esAdmin ? [{ href: "/admin/usuarios", etiqueta: "Usuarios", icono: "usuarios" as const }] : []),
+    { href: "/registrar", etiqueta: "Registrar", icono: "registrar" },
+    { href: "/movimientos", etiqueta: "Movimientos", icono: "movimientos" },
+    ...(rol === "admin"
+      ? ([
+          { href: "/admin/catalogos", etiqueta: "Catálogos", icono: "catalogos" },
+          { href: "/admin/usuarios", etiqueta: "Usuarios", icono: "usuarios" },
+        ] as const)
+      : []),
   ];
 
   const activo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));
@@ -32,7 +43,7 @@ export function Navegacion({ esAdmin, disposicion }: { esAdmin: boolean; disposi
     return (
       <ul className="flex">
         {enlaces.map((e) => (
-          <li key={e.href} className="flex-1">
+          <li key={e.href} className="min-w-0 flex-1">
             <Link
               href={e.href}
               aria-current={activo(e.href) ? "page" : undefined}

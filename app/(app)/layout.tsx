@@ -15,15 +15,13 @@ export default function LayoutApp({ children }: { children: ReactNode }) {
 
 async function ConSesion({ children }: { children: ReactNode }) {
   const perfil = await requerirPerfil();
-  const esAdmin = perfil.rol === "admin";
-
   return (
     <div className="min-h-dvh md:flex">
       {/* Escritorio: barra lateral */}
       <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white p-4 md:flex dark:border-slate-800 dark:bg-slate-900">
         <p className="px-3 pb-4 text-lg font-bold text-slate-900 dark:text-slate-50">Control de toallas</p>
         <nav aria-label="Principal" className="flex-1">
-          <Navegacion esAdmin={esAdmin} disposicion="lateral" />
+          <Navegacion rol={perfil.rol} disposicion="lateral" />
         </nav>
         <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
           <p className="truncate px-3 text-sm font-medium text-slate-900 dark:text-slate-100">{perfil.nombre}</p>
@@ -58,7 +56,7 @@ async function ConSesion({ children }: { children: ReactNode }) {
         aria-label="Principal"
         className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden dark:border-slate-800 dark:bg-slate-900"
       >
-        <Navegacion esAdmin={esAdmin} disposicion="inferior" />
+        <Navegacion rol={perfil.rol} disposicion="inferior" />
       </nav>
     </div>
   );

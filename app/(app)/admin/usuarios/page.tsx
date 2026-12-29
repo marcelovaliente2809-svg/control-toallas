@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Cargando } from "@/components/Cargando";
 import { requerirRol } from "@/lib/auth/sesion";
 import { esRol } from "@/lib/dominio/roles";
 import { formatoFecha } from "@/lib/dominio/formato";
@@ -9,7 +11,25 @@ import { FormularioNuevoUsuario } from "./formulario-nuevo-usuario";
 
 export const metadata: Metadata = { title: "Usuarios · Control de toallas" };
 
-export default async function PaginaUsuarios() {
+export default function PaginaUsuarios() {
+  return (
+    <div className="flex flex-col gap-8">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">Usuarios</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          No hay registro público: solo tú puedes crear cuentas. Para quitar un acceso, desactiva al usuario (no se borra, para conservar su historia).
+        </p>
+      </div>
+
+      {/* listUsers no se puede cachear: va detrás de Suspense para que la navegación sea instantánea */}
+      <Suspense fallback={<Cargando />}>
+        <Usuarios />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Usuarios() {
   const yo = await requerirRol("admin");
   const supabase = await crearClienteServidor();
 
@@ -30,14 +50,7 @@ export default async function PaginaUsuarios() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">Usuarios</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          No hay registro público: solo tú puedes crear cuentas. Para quitar un acceso, desactiva al usuario (no se borra, para conservar su historia).
-        </p>
-      </div>
-
+    <>
       <section aria-labelledby="titulo-nuevo" className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60">
         <h2 id="titulo-nuevo" className="mb-4 text-lg font-semibold text-slate-900 dark:text-slate-50">Nuevo usuario</h2>
         <FormularioNuevoUsuario />
@@ -75,6 +88,6 @@ export default async function PaginaUsuarios() {
           </ul>
         )}
       </section>
-    </div>
+    </>
   );
 }

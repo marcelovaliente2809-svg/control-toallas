@@ -2,7 +2,7 @@
 
 Inventario de toallas de un hotel (compras + housekeeping). Plan completo en [`PLAN.md`](PLAN.md); reglas del proyecto en [`CLAUDE.md`](CLAUDE.md).
 
-**Estado: fase base.** Proyecto Next.js, conexión a Supabase, migraciones del modelo de datos con RLS e inmutabilidad, login por roles y alta de usuarios por el admin. Falta: pantallas de movimientos, conteos, reportes, catálogos y recuperación de contraseña.
+**Estado: movimientos.** Login por roles, usuarios, catálogos, registro de movimientos en lotes, lista y detalle con reversión, y tablero de saldos. Falta: conteos, reportes e histórico, recuperación de contraseña y tests e2e.
 
 ## Puesta en marcha
 
@@ -29,7 +29,7 @@ npx supabase link --project-ref TU_REF      # el REF es lo que va antes de .supa
 npx supabase db push
 npm run db:types                            # genera lib/supabase/database.types.ts
 ```
-Alternativa sin CLI: pega en **SQL Editor** los 6 archivos de `supabase/migrations/`, en orden.
+Alternativa sin CLI: pega en **SQL Editor** los archivos de `supabase/migrations/` que falten, en orden.
 
 ### 4. Primer administrador
 1. **Authentication → Users → Add user → Create new user**, con *Auto Confirm User* marcado.
@@ -49,7 +49,9 @@ npm run dev     # http://localhost:3000
 Inicia sesión con el admin y crea el resto de usuarios en **Usuarios**.
 
 ## Comandos
-`npm run dev` · `build` · `lint` · `typecheck` · `test` · `db:push` · `db:types`
+`npm run dev` · `build` · `lint` · `typecheck` · `test` · `test:db` · `db:push` · `db:types`
+
+`test:db` corre las pruebas pgTAP de `supabase/tests/` sin Docker, sobre PGlite (Postgres en memoria) con un esquema `auth` simulado. No toca tu proyecto de Supabase.
 
 ## Seguridad en la base (resumen)
 - Los movimientos son de solo inserción: sin privilegios de `INSERT/UPDATE/DELETE` para la API, políticas RLS que los niegan y triggers que bloquean `UPDATE/DELETE/TRUNCATE` incluso a `service_role`.

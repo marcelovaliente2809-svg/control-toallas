@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { entornoPublico } from "@/lib/env";
+import type { Database } from "@/lib/supabase/database.types";
 
 /** Cliente de Supabase con la sesión del usuario (cookies). Respeta RLS. */
 export async function crearClienteServidor() {
@@ -10,7 +11,7 @@ export async function crearClienteServidor() {
   await connection();
   const almacen = await cookies();
 
-  return createServerClient(
+  return createServerClient<Database>(
     entornoPublico.NEXT_PUBLIC_SUPABASE_URL,
     entornoPublico.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {

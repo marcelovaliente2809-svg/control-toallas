@@ -29,7 +29,9 @@ export function FormularioNuevoUsuario() {
       />
       <div className="flex flex-col gap-1.5">
         <label htmlFor="rol" className="text-sm font-medium text-slate-700 dark:text-slate-200">Rol</label>
+        {/* key: sin esto, el reinicio tras un error borra el rol elegido. */}
         <select
+          key={estado.valores?.rol}
           id="rol"
           name="rol"
           defaultValue={estado.valores?.rol ?? ""}

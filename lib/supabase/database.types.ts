@@ -587,6 +587,23 @@ export type Database = {
         Args: { p_fecha?: string; p_tipo_toalla_id: string }
         Returns: number
       }
+      guardar_causa: {
+        Args: {
+          p_activo?: boolean
+          p_aplica_a?: Database["public"]["Enums"]["tipo_movimiento"]
+          p_id?: string
+          p_nombre: string
+        }
+        Returns: string
+      }
+      guardar_tipo_toalla: {
+        Args: { p_activo?: boolean; p_id?: string; p_nombre: string }
+        Returns: string
+      }
+      mover_tipo_toalla: {
+        Args: { p_direccion: number; p_id: string }
+        Returns: undefined
+      }
       registrar_lote: {
         Args: {
           p_causa_id?: string
