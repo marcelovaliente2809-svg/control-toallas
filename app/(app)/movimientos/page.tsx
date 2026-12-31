@@ -79,7 +79,7 @@ async function Lista({ searchParams }: Props) {
       </details>
 
       {movimientos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-slate-500">
+        <p className="py-6 text-center text-sm text-suave">
           {activos ? "No hay movimientos con esos filtros." : "Todavía no hay movimientos."}
         </p>
       ) : (

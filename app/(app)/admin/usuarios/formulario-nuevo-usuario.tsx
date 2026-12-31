@@ -36,7 +36,7 @@ export function FormularioNuevoUsuario() {
           name="rol"
           defaultValue={estado.valores?.rol ?? ""}
           required
-          className="h-12 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="h-12 rounded-lg border border-borde-control bg-superficie px-3 text-base text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         >
           <option value="" disabled>Elige un rol…</option>
           {ROLES.map((r) => (

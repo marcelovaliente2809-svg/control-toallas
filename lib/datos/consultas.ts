@@ -8,7 +8,7 @@ import { crearClienteServidor } from "@/lib/supabase/server";
 // Lecturas con la sesión del usuario: RLS decide qué se ve. Si una consulta falla
 // se lanza el error (lo atrapa app/(app)/error.tsx) en vez de mostrar ceros.
 
-export type Causa = { id: string; nombre: string; aplica_a: "baja" | "perdida"; activo: boolean };
+export type Causa = { id: string; nombre: string; aplica_a: "baja" | "perdida"; activo: boolean; requiere_habitacion: boolean };
 
 export type Movimiento = {
   id: string;
@@ -20,6 +20,8 @@ export type Movimiento = {
   origen: Ubicacion | null;
   destino: Ubicacion | null;
   causa_id: string | null;
+  /** Solo en bajas y pérdidas cuya causa la requiere. */
+  habitacion: string | null;
   /** El original. v_movimientos lo devuelve en null a housekeeping. */
   costo_unitario: number | null;
   /** El que vale para montos: el facturado si se corrigió. null a housekeeping. */
@@ -49,7 +51,7 @@ export async function leerTipos(): Promise<TipoToalla[]> {
 
 export async function leerCausas(): Promise<Causa[]> {
   const supabase = await crearClienteServidor();
-  const filas = exigir(await supabase.from("causas").select("id, nombre, aplica_a, activo").order("nombre"));
+  const filas = exigir(await supabase.from("causas").select("id, nombre, aplica_a, activo, requiere_habitacion").order("nombre"));
   return filas as Causa[];
 }
 
@@ -89,7 +91,7 @@ export async function leerUsuarios(): Promise<{ id: string; nombre: string }[]> 
 export const MOVIMIENTOS_POR_PAGINA = 30;
 
 export const COLUMNAS_MOVIMIENTO =
-  "id, creado_en, lote_id, tipo, tipo_toalla_id, cantidad, origen, destino, causa_id, costo_unitario, costo_vigente, recepcion_id, proveedor, documento_ref, nota, fecha_movimiento, revierte_id, revertido_por_id, creado_por";
+  "id, creado_en, lote_id, tipo, tipo_toalla_id, cantidad, origen, destino, causa_id, habitacion, costo_unitario, costo_vigente, recepcion_id, proveedor, documento_ref, nota, fecha_movimiento, revierte_id, revertido_por_id, creado_por";
 
 export async function leerMovimientos(filtros: Filtros) {
   const supabase = await crearClienteServidor();

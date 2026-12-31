@@ -54,6 +54,7 @@ async function Detalle({ params }: Props) {
     ["Cantidad", String(m.cantidad)],
     ["Recorrido", rutaDe(m)],
     ["Causa", causas.find((c) => c.id === m.causa_id)?.nombre],
+    ["Habitación", m.habitacion],
     ["Costo unitario", conCostos && m.costo_vigente !== null ? formatoMoneda(m.costo_vigente) : null],
     ["Costo en la orden", corregido && m.costo_unitario !== null ? formatoMoneda(m.costo_unitario) : null],
     ["Motivo del cambio", motivoCosto],
@@ -81,7 +82,7 @@ async function Detalle({ params }: Props) {
         {filas.map(([nombre, valor]) =>
           valor ? (
             <div key={nombre} className="col-span-2 grid grid-cols-subgrid">
-              <dt className="text-slate-500">{nombre}</dt>
+              <dt className="text-suave">{nombre}</dt>
               <dd className={`min-w-0 break-words text-right ${m.revertido_por_id && nombre === "Cantidad" ? "line-through" : ""}`}>
                 {valor}
               </dd>
@@ -96,7 +97,7 @@ async function Detalle({ params }: Props) {
           Ver la orden {numeroOrden(recepcion.orden_numero)}
         </Link>
       ) : m.tipo === "compra" ? (
-        <p className="text-sm text-slate-500">Compra directa (sin orden).</p>
+        <p className="text-sm text-suave">Compra directa (sin orden).</p>
       ) : null}
 
       {enlazado ? (
@@ -107,7 +108,7 @@ async function Detalle({ params }: Props) {
 
       {otras.length > 0 ? (
         <section aria-labelledby="titulo-lote">
-          <h2 id="titulo-lote" className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+          <h2 id="titulo-lote" className="mb-2 text-sm font-semibold uppercase tracking-wide text-suave">
             En el mismo registro
           </h2>
           <ul className="flex flex-col gap-2">

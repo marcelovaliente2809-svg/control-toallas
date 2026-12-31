@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Orden de compra · Control de toalla
 
 type Props = { params: Promise<{ id: string }> };
 
-const TITULO = "mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500";
+const TITULO = "mb-2 text-sm font-semibold uppercase tracking-wide text-suave";
 
 export default function PaginaOrden({ params }: Props) {
   return (
@@ -74,7 +74,7 @@ async function Detalle({ params }: Props) {
         {datos.map(([nombre, valor]) =>
           valor ? (
             <div key={nombre} className="col-span-2 grid grid-cols-subgrid">
-              <dt className="text-slate-500">{nombre}</dt>
+              <dt className="text-suave">{nombre}</dt>
               <dd className="min-w-0 break-words text-right">{valor}</dd>
             </div>
           ) : null,
@@ -101,7 +101,7 @@ async function Detalle({ params }: Props) {
                 <Cifra nombre="Pendientes" valor={l.pendiente} />
               </dl>
               {l.cerrada > 0 || l.costo_unitario !== null ? (
-                <p className="mt-2 flex justify-between gap-2 text-xs text-slate-500">
+                <p className="mt-2 flex justify-between gap-2 text-xs text-suave">
                   <span>{l.cerrada > 0 ? `${l.cerrada} cerradas sin recibir` : ""}</span>
                   {l.costo_unitario !== null ? <span>{formatoMoneda(l.costo_unitario)} c/u en la orden</span> : null}
                 </p>
@@ -119,7 +119,7 @@ async function Detalle({ params }: Props) {
           Recepciones
         </h2>
         {recepciones.length === 0 ? (
-          <p className="text-sm text-slate-500">Todavía no ha llegado nada.</p>
+          <p className="text-sm text-suave">Todavía no ha llegado nada.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {recepciones.map((r) => (
@@ -128,7 +128,7 @@ async function Detalle({ params }: Props) {
                   <p className="font-semibold">{formatoFechaHora(r.fecha_recepcion)}</p>
                   <InsigniaRevision resultado={r.resultado} revertida={r.revertida} />
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-suave">
                   {persona(r.creado_por)}
                   {r.documento_ref ? ` · Guía ${r.documento_ref}` : ""}
                 </p>
@@ -172,7 +172,7 @@ async function Detalle({ params }: Props) {
                   <span className="font-bold tabular-nums">{c.cantidad}</span>
                 </p>
                 <p className="break-words">Motivo: {c.motivo}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-suave">
                   {persona(c.creado_por)} · {formatoFechaHora(c.creado_en)}
                 </p>
               </li>
@@ -199,8 +199,8 @@ async function Detalle({ params }: Props) {
 
 function Cifra({ nombre, valor }: { nombre: string; valor: number }) {
   return (
-    <div className="rounded-lg bg-slate-100 py-1.5 dark:bg-slate-800/60">
-      <dt className="text-xs text-slate-600 dark:text-slate-400">{nombre}</dt>
+    <div className="rounded-lg bg-background py-1.5 dark:bg-slate-800/60">
+      <dt className="text-xs text-suave dark:text-slate-400">{nombre}</dt>
       <dd className="font-semibold tabular-nums">{valor}</dd>
     </div>
   );

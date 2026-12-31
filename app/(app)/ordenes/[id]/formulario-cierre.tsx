@@ -58,7 +58,7 @@ export function FormularioCierre({ ordenId, pendientes, nadaRecibido }: Props) {
       <label className="flex flex-col gap-1.5">
         <span className={ETIQUETA}>Motivo</span>
         <input name="motivo" defaultValue={estado.valores?.motivo} required minLength={3} maxLength={300} className={CONTROL} />
-        <span className="text-xs text-slate-500">{AVISO_NOTA}</span>
+        <span className="text-xs text-suave">{AVISO_NOTA}</span>
       </label>
       {estado.error ? <Aviso tipo="error">{estado.error}</Aviso> : null}
       <Boton type="submit" variante="peligro" disabled={pendiente}>

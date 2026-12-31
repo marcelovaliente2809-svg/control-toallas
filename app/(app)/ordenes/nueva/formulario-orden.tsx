@@ -91,12 +91,12 @@ function Pasos({ toallas, hoy, reiniciar }: Props & { reiniciar: () => void }) {
         {creada ? <Aviso tipo="exito">Orden creada. Queda en pedido: todavía no suma a bodega.</Aviso> : null}
         <section aria-label="Resumen" className={TARJETA}>
           <h2 className="mb-3 text-lg font-semibold">{creada ? "Se pidió" : "Revisa antes de guardar"}</h2>
-          <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+          <ul className="divide-y divide-borde dark:divide-slate-800">
             {elegidas.map((t) => (
               <li key={t.id} className="flex items-baseline justify-between gap-3 py-2">
                 <span>
                   {t.nombre}
-                  <span className="block text-xs text-slate-500">
+                  <span className="block text-xs text-suave">
                     {formatoMoneda(costoNumero(t.id) ?? 0)} c/u · {formatoMoneda(monto(t.cantidad, costoNumero(t.id) ?? 0))}
                   </span>
                 </span>
@@ -209,7 +209,7 @@ function Pasos({ toallas, hoy, reiniciar }: Props & { reiniciar: () => void }) {
           rows={2}
           className={`${CONTROL} h-auto py-2`}
         />
-        <span className="text-xs text-slate-500">{AVISO_NOTA}</span>
+        <span className="text-xs text-suave">{AVISO_NOTA}</span>
       </label>
       </div>
 

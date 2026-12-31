@@ -18,7 +18,10 @@ async function escribir<T extends z.ZodType>(
   exito: string,
 ): Promise<EstadoFormulario> {
   const crudo = Object.fromEntries(formData);
-  const valores = { nombre: String(formData.get("nombre") ?? "") };
+  const valores = {
+    nombre: String(formData.get("nombre") ?? ""),
+    requiere_habitacion: String(formData.get("requiere_habitacion") ?? ""),
+  };
 
   const perfil = await obtenerPerfil();
   if (!perfil?.activo || perfil.rol !== "admin") return { error: "Solo el admin puede modificar los catálogos.", valores };
@@ -56,7 +59,13 @@ export async function guardarCausa(_previo: EstadoFormulario, formData: FormData
     esquemaCausa,
     formData,
     (supabase, d) =>
-      supabase.rpc("guardar_causa", { p_id: d.id, p_nombre: d.nombre, p_aplica_a: d.aplica_a, p_activo: d.activo }),
+      supabase.rpc("guardar_causa", {
+        p_id: d.id,
+        p_nombre: d.nombre,
+        p_aplica_a: d.aplica_a,
+        p_activo: d.activo,
+        p_requiere_habitacion: d.requiere_habitacion,
+      }),
     "Guardado.",
   );
 }

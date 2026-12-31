@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Cargando } from "@/components/Cargando";
-import { REJILLA } from "@/components/estilos";
+import { REJILLA, SUPERFICIE } from "@/components/estilos";
 import { requerirRol } from "@/lib/auth/sesion";
 import { esRol } from "@/lib/dominio/roles";
 import { formatoFecha } from "@/lib/dominio/formato";
@@ -17,7 +17,7 @@ export default function PaginaUsuarios() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 lg:text-3xl dark:text-slate-50">Usuarios</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-suave dark:text-slate-400">
           No hay registro público: solo tú puedes crear cuentas. Para quitar un acceso, desactiva al usuario (no se borra, para conservar su historia).
         </p>
       </div>
@@ -52,7 +52,7 @@ async function Usuarios() {
 
   return (
     <>
-      <section aria-labelledby="titulo-nuevo" className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60">
+      <section aria-labelledby="titulo-nuevo" className={`rounded-2xl p-4 ${SUPERFICIE}`}>
         <h2 id="titulo-nuevo" className="mb-4 text-lg font-semibold text-slate-900 dark:text-slate-50">Nuevo usuario</h2>
         <FormularioNuevoUsuario />
       </section>

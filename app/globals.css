@@ -1,20 +1,38 @@
 @import "tailwindcss";
 
+/* Colores de la interfaz. Una paleta nueva cambia estas variables, no las clases de las
+   pantallas. En claro deben cumplir WCAG AA: texto 4.5:1 (también sobre --background)
+   y borde de los campos 3:1. */
 :root {
-  --background: #f8fafc;
+  --background: #e9eef5; /* fondo de página */
   --foreground: #0f172a;
+  --superficie: #ffffff; /* tarjetas, barras, campos y botones secundarios */
+  --borde: #b8c4d6; /* tarjetas, barras y separadores (entre slate-300 y 400) */
+  --borde-control: var(--color-slate-500); /* campos y botones */
+  --texto-suave: var(--color-slate-600); /* texto secundario */
+  --sombra-tarjeta: 0 1px 2px rgb(15 23 42 / 0.08), 0 2px 8px rgb(15 23 42 / 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-superficie: var(--superficie);
+  --color-borde: var(--borde);
+  --color-borde-control: var(--borde-control);
+  --color-suave: var(--texto-suave);
+  --shadow-tarjeta: var(--sombra-tarjeta);
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+/* En oscuro las pantallas ponen sus colores con dark:. Estos valores son para lo que
+   no lleva dark: (texto suave y opciones sin fondo). */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #020617;
     --foreground: #e2e8f0;
+    --superficie: transparent;
+    --texto-suave: var(--color-slate-500);
+    --sombra-tarjeta: 0 0 #0000;
   }
 }
 

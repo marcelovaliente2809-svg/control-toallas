@@ -157,7 +157,7 @@ function Pasos({ ordenId, recepcionId, lineas, reiniciar }: Props & { reiniciar:
               <span className="font-semibold">{l.nombre}</span>
               <span className="text-xl font-bold tabular-nums">{l.cantidad}</span>
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-suave">
               {formatoMoneda(l.deLaOrden)} c/u en la orden
               {l.vigente !== l.deLaOrden ? ` · vigente ${formatoMoneda(l.vigente)}` : ""}
             </p>
@@ -188,7 +188,7 @@ function Pasos({ ordenId, recepcionId, lineas, reiniciar }: Props & { reiniciar:
         <label className="flex flex-col gap-1.5">
           <span className={ETIQUETA}>Motivo del cambio de costo</span>
           <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} className={CONTROL} />
-          <span className="text-xs text-slate-500">Solo lo ven compras y admin.</span>
+          <span className="text-xs text-suave">Solo lo ven compras y admin.</span>
         </label>
       ) : null}
 
@@ -198,7 +198,7 @@ function Pasos({ ordenId, recepcionId, lineas, reiniciar }: Props & { reiniciar:
           {RESULTADOS_REVISION.map((r) => (
             <label
               key={r}
-              className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border border-slate-300 px-2 text-center text-sm font-medium has-checked:border-teal-700 has-checked:bg-teal-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-teal-600 dark:border-slate-700"
+              className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border border-borde-control bg-superficie px-2 text-center text-sm font-medium has-checked:border-teal-700 has-checked:bg-teal-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-teal-600 dark:border-slate-700"
             >
               <input type="radio" name="resultado" className="sr-only" checked={resultado === r} onChange={() => setResultado(r)} />
               {ETIQUETA_RESULTADO[r]}
@@ -216,7 +216,7 @@ function Pasos({ ordenId, recepcionId, lineas, reiniciar }: Props & { reiniciar:
           rows={2}
           className={`${CONTROL} h-auto py-2`}
         />
-        <span className="text-xs text-slate-500">{AVISO_NOTA}</span>
+        <span className="text-xs text-suave">{AVISO_NOTA}</span>
       </label>
 
       {error ? <Aviso tipo="error">{error}</Aviso> : null}

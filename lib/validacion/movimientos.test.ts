@@ -33,6 +33,13 @@ describe("esquemaLote", () => {
     expect(falla({ ...entrega, tipo: "perdida", origen: "en_uso", causa_id: causa })).toBeNull();
     expect(falla({ ...entrega, origen: "bodega" })).toMatch(/origen/);
   });
+  it("la habitación va solo en bajas y pérdidas, recortada y con largo máximo", () => {
+    const perdida: DatosLote = { ...entrega, tipo: "perdida", origen: "en_uso", causa_id: causa };
+    expect(esquemaLote.parse({ ...perdida, habitacion: " 204 " }).habitacion).toBe("204");
+    expect(esquemaLote.parse({ ...perdida, habitacion: "  " }).habitacion).toBeUndefined();
+    expect(falla({ ...perdida, habitacion: "9".repeat(21) })).toMatch(/20 caracteres/);
+    expect(falla({ ...entrega, habitacion: "204" })).toMatch(/habitación/);
+  });
   it("no admite ajustes", () => {
     expect(esquemaLote.safeParse({ ...entrega, tipo: "ajuste" }).success).toBe(false);
   });

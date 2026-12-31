@@ -55,7 +55,7 @@ async function Lista({ searchParams }: Props) {
             href={f === "abiertas" ? "/ordenes" : `/ordenes?ver=${f}`}
             aria-current={ver === f ? "page" : undefined}
             className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border px-2 text-center text-sm font-medium ${
-              ver === f ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 dark:border-slate-700"
+              ver === f ? "border-teal-700 bg-teal-700 text-white" : "border-borde-control bg-superficie dark:border-slate-700"
             }`}
           >
             {ETIQUETA_FILTRO[f]}
@@ -64,7 +64,7 @@ async function Lista({ searchParams }: Props) {
       </nav>
 
       {ordenes.length === 0 ? (
-        <p className="py-6 text-center text-sm text-slate-500">{VACIO[ver]}</p>
+        <p className="py-6 text-center text-sm text-suave">{VACIO[ver]}</p>
       ) : (
         <ul className={REJILLA_TRIPLE}>
           {ordenes.map((o) => (
@@ -76,9 +76,9 @@ async function Lista({ searchParams }: Props) {
                 </span>
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="min-w-0 truncate text-sm">{o.proveedor ?? "Sin proveedor"}</span>
-                  <span className="shrink-0 text-xs text-slate-500">{formatoDia(o.fecha_pedido)}</span>
+                  <span className="shrink-0 text-xs text-suave">{formatoDia(o.fecha_pedido)}</span>
                 </span>
-                <span className="flex items-baseline justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+                <span className="flex items-baseline justify-between gap-2 text-xs text-suave dark:text-slate-400">
                   <span>
                     {o.recibida} de {o.pedida} recibidas{o.cerrada > 0 ? ` · ${o.cerrada} sin recibir (cerradas)` : ""}
                   </span>
@@ -96,7 +96,7 @@ async function Lista({ searchParams }: Props) {
       )}
 
       {hayMas ? (
-        <p className="text-center text-xs text-slate-500">Se muestran las {ORDENES_POR_LISTA} más recientes.</p>
+        <p className="text-center text-xs text-suave">Se muestran las {ORDENES_POR_LISTA} más recientes.</p>
       ) : null}
     </>
   );

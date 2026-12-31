@@ -14,7 +14,7 @@ import { armarTablero, valorizar } from "@/lib/dominio/saldos";
 
 export const metadata: Metadata = { title: "Inicio · Control de toallas" };
 
-const TITULO = "mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500";
+const TITULO = "mb-3 text-sm font-semibold uppercase tracking-wide text-suave";
 const cifra = (n: number) => n.toLocaleString("es-PA");
 
 export default function PaginaInicio() {
@@ -82,7 +82,7 @@ async function Tablero() {
           {UBICACIONES.map((u) => (
             <li key={u} className={`text-center ${TARJETA} px-2`}>
               <p className="text-2xl font-bold tabular-nums lg:text-4xl">{cifra(totales[u])}</p>
-              <p className="text-xs text-slate-600 lg:text-base dark:text-slate-400">{ETIQUETA_UBICACION[u]}</p>
+              <p className="text-xs text-suave lg:text-base dark:text-slate-400">{ETIQUETA_UBICACION[u]}</p>
             </li>
           ))}
         </ul>
@@ -92,18 +92,18 @@ async function Tablero() {
             <span className="text-lg font-bold tabular-nums">{cifra(total)}</span> toallas en total
           </p>
           {valor ? (
-            <p className="text-right text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-right text-sm text-suave dark:text-slate-400">
               Valor <span className="text-lg font-bold text-slate-900 tabular-nums dark:text-slate-50">{formatoMoneda(valor.total)}</span>
             </p>
           ) : null}
         </div>
         <Link
           href="/ordenes"
-          className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 px-4 py-3 dark:border-slate-700"
+          className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-dashed border-borde-control px-4 py-3 dark:border-slate-700"
         >
           <span className="text-sm">
             <span className="font-semibold">En pedido</span>
-            <span className="block text-xs text-slate-500">Todavía no llega: no suma al total{valor ? " ni al valor" : ""}</span>
+            <span className="block text-xs text-suave">Todavía no llega: no suma al total{valor ? " ni al valor" : ""}</span>
           </span>
           <span className="text-2xl font-bold tabular-nums">{cifra(totalEnPedido)}</span>
         </Link>
@@ -134,14 +134,14 @@ async function Tablero() {
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="font-semibold">
                     {tipo.nombre}
-                    {tipo.activo ? null : <span className="ml-2 text-xs font-normal text-slate-500">(desactivado)</span>}
+                    {tipo.activo ? null : <span className="ml-2 text-xs font-normal text-suave">(desactivado)</span>}
                   </p>
                   <p className="text-lg font-bold tabular-nums">{cifra(totalTipo)}</p>
                 </div>
                 <dl className="mt-2 grid grid-cols-3 gap-2 text-center">
                   {UBICACIONES.map((u) => (
-                    <div key={u} className="rounded-lg bg-slate-100 py-1.5 dark:bg-slate-800/60">
-                      <dt className="text-xs text-slate-600 dark:text-slate-400">{ETIQUETA_UBICACION[u]}</dt>
+                    <div key={u} className="rounded-lg bg-background py-1.5 dark:bg-slate-800/60">
+                      <dt className="text-xs text-suave dark:text-slate-400">{ETIQUETA_UBICACION[u]}</dt>
                       <dd className="font-semibold tabular-nums">{cifra(cantidades[u])}</dd>
                     </div>
                   ))}
@@ -150,7 +150,7 @@ async function Tablero() {
                   <p className="mt-2 text-xs text-sky-700 dark:text-sky-400">En pedido: {cifra(pedido)}</p>
                 ) : null}
                 {costo !== null && costo !== undefined ? (
-                  <p className="mt-2 text-right text-xs text-slate-500">
+                  <p className="mt-2 text-right text-xs text-suave">
                     Costo promedio {formatoMoneda(costo)} · Valor {formatoMoneda(valor?.porTipo.get(tipo.id) ?? 0)}
                   </p>
                 ) : null}

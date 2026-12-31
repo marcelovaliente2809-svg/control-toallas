@@ -70,7 +70,7 @@ async function Contenido({ params }: Props) {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
       <div className="min-w-0">
       {recepcion.revertida ? (
-        <p className="text-sm text-slate-500">Esta recepción fue revertida: no hay nada que revisar.</p>
+        <p className="text-sm text-suave">Esta recepción fue revertida: no hay nada que revisar.</p>
       ) : (
         <FormularioRevision ordenId={id} recepcionId={recepcionId} lineas={lineas} />
       )}
@@ -78,14 +78,14 @@ async function Contenido({ params }: Props) {
 
       {revisiones.length > 0 ? (
         <section aria-labelledby="titulo-historial">
-          <h2 id="titulo-historial" className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+          <h2 id="titulo-historial" className="mb-2 text-sm font-semibold uppercase tracking-wide text-suave">
             Historial de revisiones
           </h2>
           <ul className="flex flex-col gap-2">
             {revisiones.map((r) => (
               <li key={r.id} className={`${TARJETA} py-2 text-sm`}>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-suave">
                     {persona(r.creado_por)} · {formatoFechaHora(r.creado_en)}
                   </span>
                   <InsigniaRevision resultado={r.resultado} />
@@ -96,7 +96,7 @@ async function Contenido({ params }: Props) {
                     {toalla(c.tipo_toalla_id)}: costo facturado {formatoMoneda(c.costo_unitario)}
                   </p>
                 ))}
-                {r.costos.length > 0 ? <p className="break-words text-xs text-slate-500">Motivo: {r.costos[0].motivo}</p> : null}
+                {r.costos.length > 0 ? <p className="break-words text-xs text-suave">Motivo: {r.costos[0].motivo}</p> : null}
               </li>
             ))}
           </ul>

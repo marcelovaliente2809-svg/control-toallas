@@ -45,7 +45,7 @@ function BotonPaso({ etiqueta, children, ...resto }: React.ButtonHTMLAttributes<
     <button
       type="button"
       aria-label={etiqueta}
-      className="size-12 shrink-0 rounded-lg border border-slate-300 text-2xl font-semibold select-none active:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:active:bg-slate-800"
+      className="size-12 shrink-0 rounded-lg border border-borde-control bg-superficie text-2xl font-semibold select-none active:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:active:bg-slate-800"
       {...resto}
     >
       {children}

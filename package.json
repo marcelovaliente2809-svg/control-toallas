@@ -12,7 +12,7 @@
     "test:db": "node scripts/test-db.mjs",
     "db:link": "supabase link",
     "db:push": "supabase db push --remote",
-    "db:types": "supabase gen types typescript --linked > lib/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --remote > lib/supabase/database.types.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

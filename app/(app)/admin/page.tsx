@@ -32,7 +32,7 @@ async function Secciones() {
         <li key={s.href}>
           <Link href={s.href} className={`flex min-h-16 flex-col justify-center ${TARJETA}`}>
             <span className="font-semibold text-teal-800 dark:text-teal-300">{s.titulo}</span>
-            <span className="text-xs text-slate-600 dark:text-slate-400">{s.descripcion}</span>
+            <span className="text-xs text-suave dark:text-slate-400">{s.descripcion}</span>
           </Link>
         </li>
       ))}

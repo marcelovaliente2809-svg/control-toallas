@@ -33,18 +33,19 @@ export function FilaMovimiento({ m, toalla, persona, conCostos }: Props) {
   const enlazado = m.revertido_por_id ?? m.revierte_id;
   return (
     <li className={TARJETA}>
-      <Link href={`/movimientos/${m.id}`} className={`block min-h-11 ${m.revertido_por_id ? "line-through opacity-60" : ""}`}>
+      <Link href={`/movimientos/${m.id}`} className={`block min-h-11 ${m.revertido_por_id ? "line-through dark:opacity-60" : ""}`}>
         <span className="flex items-baseline justify-between gap-2">
           <span className="font-semibold">{ETIQUETA_TIPO[m.tipo]}</span>
-          <span className="text-xs text-slate-500">{formatoFechaHora(m.fecha_movimiento)}</span>
+          <span className="text-xs text-suave">{formatoFechaHora(m.fecha_movimiento)}</span>
         </span>
         <span className="flex items-baseline justify-between gap-2">
           <span className="min-w-0 truncate text-sm">{toalla}</span>
           <span className="text-xl font-bold tabular-nums">{m.cantidad}</span>
         </span>
-        <span className="flex items-baseline justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+        <span className="flex items-baseline justify-between gap-2 text-xs text-suave dark:text-slate-400">
           <span className="min-w-0 break-words">
-            {rutaDe(m)} · {persona}
+            {rutaDe(m)}
+            {m.habitacion ? ` · Hab. ${m.habitacion}` : null} · {persona}
           </span>
           {conCostos && m.costo_vigente !== null ? (
             <span className="shrink-0">{formatoMoneda(monto(m.cantidad, m.costo_vigente))}</span>
@@ -52,7 +53,7 @@ export function FilaMovimiento({ m, toalla, persona, conCostos }: Props) {
         </span>
       </Link>
       {enlazado ? (
-        <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-1 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-2 border-t border-borde pt-1 dark:border-slate-800">
           <Etiquetas m={m} />
           <Link href={`/movimientos/${enlazado}`} className="inline-flex min-h-11 items-center text-sm font-medium text-teal-700 underline dark:text-teal-400">
             {m.revertido_por_id ? "Ver reversión" : "Ver original"}

@@ -21,7 +21,7 @@ import {
   type Ubicacion,
 } from "@/lib/dominio/movimientos";
 import { type Cantidades } from "@/lib/dominio/saldos";
-import { esquemaLote, type DatosLote } from "@/lib/validacion/movimientos";
+import { esquemaLote, LARGO_HABITACION, type DatosLote } from "@/lib/validacion/movimientos";
 import { registrarLote } from "../actions";
 
 type Props = {
@@ -29,7 +29,7 @@ type Props = {
   toallas: { id: string; nombre: string; saldos: Cantidades }[];
   /** Más de uno: la persona elige (baja y pérdida). */
   origenes: readonly Ubicacion[];
-  causas: { id: string; nombre: string }[];
+  causas: { id: string; nombre: string; requiere_habitacion: boolean }[];
   fechaMinima: string | null;
 };
 
@@ -44,6 +44,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
   const [origen, setOrigen] = useState<Ubicacion | "">(origenes.length === 1 ? origenes[0] : "");
   const [cantidades, setCantidades] = useState<Record<string, string>>({});
   const [causa, setCausa] = useState("");
+  const [habitacion, setHabitacion] = useState("");
   const [nota, setNota] = useState("");
   // "" = ahora (la hora la pone la base al guardar)
   const [fecha, setFecha] = useState("");
@@ -59,11 +60,15 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
     return hay !== null && t.cantidad > hay;
   };
 
+  const pideHabitacion = causas.find((c) => c.id === causa)?.requiere_habitacion ?? false;
+
   const datos = (): DatosLote => ({
     tipo,
     lineas: elegidas.map((t) => ({ tipo_toalla_id: t.id, cantidad: t.cantidad })),
     fecha,
     causa_id: causa || undefined,
+    // Si se cambió a una causa que no la pide, lo escrito no se manda.
+    habitacion: pideHabitacion ? habitacion : undefined,
     origen: esBajaOPerdida(tipo) ? origen || undefined : undefined,
     nota,
   });
@@ -72,6 +77,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
     evento.preventDefault();
     const resultado = esquemaLote.safeParse(datos());
     if (!resultado.success) return setError(resultado.error.issues[0].message);
+    if (pideHabitacion && !habitacion.trim()) return setError("Escribe el número de habitación");
     const sinSaldo = elegidas.find(excedida);
     if (sinSaldo) {
       return setError(
@@ -112,8 +118,8 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
         {paso === "listo" ? <Aviso tipo="exito">{ETIQUETA_TIPO[tipo]}: registro guardado.</Aviso> : null}
         <section aria-label="Resumen" className={TARJETA}>
           <h2 className="mb-1 text-lg font-semibold">{paso === "listo" ? "Se registró" : "Revisa antes de guardar"}</h2>
-          <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">{textoRuta}</p>
-          <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+          <p className="mb-3 text-sm text-suave dark:text-slate-400">{textoRuta}</p>
+          <ul className="divide-y divide-borde dark:divide-slate-800">
             {elegidas.map((t) => (
               <li key={t.id} className="flex items-baseline justify-between gap-3 py-2">
                 <span>{t.nombre}</span>
@@ -123,6 +129,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
           </ul>
           <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
             {causa ? <Dato nombre="Causa" valor={causas.find((c) => c.id === causa)?.nombre ?? ""} /> : null}
+            {pideHabitacion ? <Dato nombre="Habitación" valor={habitacion.trim()} /> : null}
             <Dato nombre="Fecha" valor={isoFecha ? formatoFechaHora(isoFecha) : "Ahora"} />
             {nota ? <Dato nombre="Nota" valor={nota} /> : null}
           </dl>
@@ -174,7 +181,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
               {origenes.map((u) => (
                 <label
                   key={u}
-                  className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border border-slate-300 px-2 text-center text-sm font-medium has-checked:border-teal-700 has-checked:bg-teal-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-teal-600 dark:border-slate-700"
+                  className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border border-borde-control bg-superficie px-2 text-center text-sm font-medium has-checked:border-teal-700 has-checked:bg-teal-700 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-teal-600 dark:border-slate-700"
                 >
                   <input
                     type="radio"
@@ -199,6 +206,20 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
               ))}
             </select>
           </label>
+          {pideHabitacion ? (
+            <label className="flex flex-col gap-1.5">
+              <span className={ETIQUETA}>Habitación</span>
+              <input
+                name="habitacion"
+                value={habitacion}
+                onChange={(e) => setHabitacion(e.target.value)}
+                maxLength={LARGO_HABITACION}
+                autoComplete="off"
+                required
+                className={CONTROL}
+              />
+            </label>
+          ) : null}
           {causas.length === 0 ? <Aviso tipo="alerta">No hay causas activas. Pide al admin que agregue una.</Aviso> : null}
         </div>
       ) : null}
@@ -218,7 +239,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
                     {t.nombre}
                   </label>
                   {hay !== null && origen ? (
-                    <span className={`text-xs ${falta ? "font-semibold text-red-600 dark:text-red-400" : "text-slate-500"}`}>
+                    <span className={`text-xs ${falta ? "font-semibold text-red-600 dark:text-red-400" : "text-suave"}`}>
                       Hay {hay} en {LUGAR_UBICACION[origen]}
                     </span>
                   ) : null}

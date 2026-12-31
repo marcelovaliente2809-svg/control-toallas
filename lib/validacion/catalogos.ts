@@ -22,6 +22,8 @@ export const esquemaCausa = z
     id: idOpcional,
     nombre,
     activo,
+    // Ausente = no cambiar la marca (al crear, sin marca).
+    requiere_habitacion: z.preprocess((v) => v || undefined, activo.optional()),
     aplica_a: z.preprocess((v) => v || undefined, z.enum(["baja", "perdida"], { error: "Elige baja o pérdida" }).optional()),
   })
   .refine((v) => v.id !== undefined || v.aplica_a !== undefined, {

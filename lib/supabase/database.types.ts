@@ -46,6 +46,7 @@ export type Database = {
           creado_en: string
           id: string
           nombre: string
+          requiere_habitacion: boolean
         }
         ComputedFields: never
         Insert: {
@@ -54,6 +55,7 @@ export type Database = {
           creado_en?: string
           id?: string
           nombre: string
+          requiere_habitacion?: boolean
         }
         Update: {
           activo?: boolean
@@ -61,6 +63,7 @@ export type Database = {
           creado_en?: string
           id?: string
           nombre?: string
+          requiere_habitacion?: boolean
         }
         Relationships: []
       }
@@ -199,6 +202,7 @@ export type Database = {
           destino: Database["public"]["Enums"]["ubicacion"] | null
           documento_ref: string | null
           fecha_movimiento: string
+          habitacion: string | null
           id: string
           lote_id: string
           nota: string | null
@@ -220,6 +224,7 @@ export type Database = {
           destino?: Database["public"]["Enums"]["ubicacion"] | null
           documento_ref?: string | null
           fecha_movimiento: string
+          habitacion?: string | null
           id?: string
           lote_id: string
           nota?: string | null
@@ -240,6 +245,7 @@ export type Database = {
           destino?: Database["public"]["Enums"]["ubicacion"] | null
           documento_ref?: string | null
           fecha_movimiento?: string
+          habitacion?: string | null
           id?: string
           lote_id?: string
           nota?: string | null
@@ -897,6 +903,7 @@ export type Database = {
           destino: Database["public"]["Enums"]["ubicacion"] | null
           documento_ref: string | null
           fecha_movimiento: string | null
+          habitacion: string | null
           id: string | null
           lote_id: string | null
           nota: string | null
@@ -1160,6 +1167,7 @@ export type Database = {
           p_aplica_a?: Database["public"]["Enums"]["tipo_movimiento"]
           p_id?: string
           p_nombre: string
+          p_requiere_habitacion?: boolean
         }
         Returns: string
       }
@@ -1175,6 +1183,7 @@ export type Database = {
         Args: {
           p_causa_id?: string
           p_fecha?: string
+          p_habitacion?: string
           p_lineas: Json
           p_nota?: string
           p_origen?: Database["public"]["Enums"]["ubicacion"]

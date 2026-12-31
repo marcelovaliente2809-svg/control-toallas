@@ -94,13 +94,13 @@ function Pasos({ ordenId, toallas, fechaMinima }: Props) {
         {guardado ? <Aviso tipo="exito">Recepción guardada. Las toallas ya están en bodega.</Aviso> : null}
         <section aria-label="Resumen" className={TARJETA}>
           <h2 className="mb-1 text-lg font-semibold">{guardado ? "Se recibió" : "Revisa antes de guardar"}</h2>
-          <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">Proveedor → Bodega</p>
-          <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+          <p className="mb-3 text-sm text-suave dark:text-slate-400">Proveedor → Bodega</p>
+          <ul className="divide-y divide-borde dark:divide-slate-800">
             {resumen.lineas.map((l) => (
               <li key={l.id} className="flex items-baseline justify-between gap-3 py-2">
                 <span>
                   {l.nombre}
-                  <span className="block text-xs text-slate-500">
+                  <span className="block text-xs text-suave">
                     {l.quedan > 0 ? `Quedan ${l.quedan} pendientes` : "Completa lo pedido"}
                   </span>
                 </span>
@@ -163,7 +163,7 @@ function Pasos({ ordenId, toallas, fechaMinima }: Props) {
                 <label htmlFor={`cantidad-${t.id}`} className="font-semibold">
                   {t.nombre}
                 </label>
-                <span className={`text-xs ${excede ? "font-semibold text-red-600 dark:text-red-400" : "text-slate-500"}`}>
+                <span className={`text-xs ${excede ? "font-semibold text-red-600 dark:text-red-400" : "text-suave"}`}>
                   Pendientes: {t.pendiente}
                 </span>
               </div>

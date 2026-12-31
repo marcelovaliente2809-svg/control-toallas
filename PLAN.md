@@ -13,6 +13,7 @@ Web para controlar el inventario de toallas entre **compras** y **housekeeping**
 | Saldo | Nunca se guarda ni se edita. Se calcula sumando movimientos. |
 | Movimientos | Solo se insertan. No se editan ni se borran. Un error se corrige con un movimiento de **reversión**. |
 | Bajas y pérdidas | Housekeeping las registra directo, con causa obligatoria. No requieren aprobación. |
+| Habitación | Una causa puede marcarse como *requiere habitación* (de entrada, «Huésped se la llevó»). El número se escribe libre: no hay lista fija de habitaciones. |
 | Ajustes | Solo nacen de un conteo físico aprobado por admin. |
 | Compras | Compras crea una **orden de compra**, que no suma al saldo. A bodega solo entra lo que housekeeping (o admin) registra como recibido. Nadie registra una compra directa a bodega. |
 | Entregas parciales | Una orden admite varias recepciones. No se puede recibir más de lo pendiente: el sobrante se anota en la nota. |
@@ -66,6 +67,7 @@ Los nombres del dominio van en español y en `snake_case`. Todas las tablas tien
 | nombre | text | |
 | aplica_a | tipo_movimiento | solo `baja` o `perdida` |
 | activo | bool | |
+| requiere_habitacion | bool | si es `true`, registrar con esta causa exige la habitación |
 
 Causas iniciales:
 - Baja: desgaste, mancha irrecuperable, rotura.
@@ -81,6 +83,7 @@ Causas iniciales:
 | origen | ubicacion null | `null` = fuera del sistema (proveedor, basura) |
 | destino | ubicacion null | `null` = fuera del sistema |
 | causa_id | FK causas null | obligatoria en `baja` y `perdida` |
+| habitacion | text null | solo `baja` y `perdida`, 1 a 20 caracteres; obligatoria si la causa la requiere. La reversión la copia |
 | costo_unitario | numeric(12,2) null | en `compra` lo ingresa el usuario; en salidas (`baja`, `perdida`, ajuste negativo) se guarda una foto del costo promedio al momento de registrar |
 | proveedor, documento_ref | text null | solo compra (n° de factura o guía) |
 | nota | text null | |
@@ -170,6 +173,7 @@ Origen y destino válidos por tipo (`CHECK`):
 5. **Usuario activo.** Todas las políticas exigen `perfiles.activo = true`. El rol se lee con la función `rol_actual()`, nunca desde el cliente.
 6. **Pedir no es tener.** Una orden nunca suma al saldo. A bodega solo entra lo recibido, nunca más de lo pendiente.
 7. **Un costo no se edita.** La corrección es un registro nuevo, con motivo, dentro de una revisión.
+8. **Habitación.** `registrar_lote` exige la habitación cuando la causa la requiere y la rechaza cuando no. Marcar una causa no cambia los movimientos anteriores, que quedan sin habitación.
 
 ## 3. Permisos por rol
 
@@ -205,7 +209,7 @@ Diseño *mobile-first*: botones grandes, una acción por pantalla, selector num�
 | `/login` | todos | Email y contraseña. Recuperación de contraseña. |
 | `/` Inicio | todos | Tarjetas de saldo por ubicación (total y por tipo). **En pedido** aparte: no suma al total ni al valor. Avisos de órdenes por recibir (HK, admin) y recepciones por revisar (compras, admin). Accesos rápidos según el rol, aviso si falta el conteo del mes. |
 | `/registrar` | según rol | Grilla de botones por tipo de movimiento (solo los que el rol puede usar). |
-| `/registrar/[tipo]` | según rol | Formulario de lote: una fila por tipo de toalla con su cantidad, fecha (por defecto ahora), causa si aplica y nota. Muestra el saldo disponible en el origen. Pide confirmación con un resumen. |
+| `/registrar/[tipo]` | según rol | Formulario de lote: una fila por tipo de toalla con su cantidad, fecha (por defecto ahora), causa si aplica (con habitación si la causa la requiere) y nota. Muestra el saldo disponible en el origen. Pide confirmación con un resumen. |
 | `/ordenes` | todos | Órdenes abiertas, por revisar o todas, con estado y avance. Monto solo compras y admin. |
 | `/ordenes/nueva` | compras, admin | Cantidad y costo por tipo, proveedor, documento, fecha, nota, resumen y confirmación. |
 | `/ordenes/[id]` | todos | Líneas, recepciones con su revisión, cierres con motivo y los botones de cada rol. |
@@ -220,12 +224,12 @@ Diseño *mobile-first*: botones grandes, una acción por pantalla, selector num�
 | `/historico` | compras (ver), admin | Lista y formulario de totales mensuales previos, con etiqueta Registrado / Estimado. |
 | `/admin` | admin | En el celular, agrupa Usuarios y Catálogos. |
 | `/admin/usuarios` | admin | Invitar por email, asignar rol, activar o desactivar. |
-| `/admin/catalogos` | admin | Tipos de toalla y causas: crear, ordenar, desactivar. |
+| `/admin/catalogos` | admin | Tipos de toalla y causas: crear, ordenar, desactivar. En las causas, marcar *requiere habitación*. |
 
 ### Excel del reporte mensual
 Lo genera un *route handler* en el servidor con `exceljs`, y tiene tres hojas:
 1. **Resumen**: por tipo × categoría (baja, pérdida reportada, diferencia de conteo), con cantidad, costo promedio y monto.
-2. **Detalle**: cada movimiento del mes que resta inventario, con fecha, tipo, cantidad, causa, usuario y nota.
+2. **Detalle**: cada movimiento del mes que resta inventario, con fecha, tipo, cantidad, causa, habitación, usuario y nota.
 3. **Histórico**: meses previos, con la columna *naturaleza* (registrado / estimado).
 
 ## 5. Flujos clave

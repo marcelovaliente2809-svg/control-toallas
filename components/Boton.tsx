@@ -5,7 +5,7 @@ type Variante = "primario" | "secundario" | "peligro";
 const ESTILOS: Record<Variante, string> = {
   primario: "bg-teal-700 text-white hover:bg-teal-800 disabled:bg-teal-700/50",
   secundario:
-    "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
+    "border border-borde-control bg-superficie text-slate-800 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
   peligro: "bg-red-700 text-white hover:bg-red-800 disabled:bg-red-700/50",
 };
 

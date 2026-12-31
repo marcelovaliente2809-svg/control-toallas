@@ -2,7 +2,7 @@
 export function Dato({ nombre, valor }: { nombre: string; valor: string }) {
   return (
     <>
-      <dt className="text-slate-500">{nombre}</dt>
+      <dt className="text-suave">{nombre}</dt>
       <dd className="min-w-0 break-words text-right">{valor}</dd>
     </>
   );

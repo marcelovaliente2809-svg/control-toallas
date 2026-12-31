@@ -97,14 +97,39 @@ export function FilaTipo({ fila, enSistema, primero, ultimo }: { fila: Fila; enS
   );
 }
 
-export function FilaCausa({ fila }: { fila: Fila }) {
+type FilaDeCausa = Fila & { requiere_habitacion: boolean };
+
+/** Marca o desmarca la causa sin tocar su nombre ni si está activa. */
+function MarcaHabitacion({ fila }: { fila: FilaDeCausa }) {
+  const [estado, enviar, pendiente] = useActionState(guardarCausa, INICIAL);
+  return (
+    <form action={enviar} className="flex flex-col gap-2">
+      <input type="hidden" name="id" value={fila.id} />
+      <input type="hidden" name="nombre" value={fila.nombre} />
+      <input type="hidden" name="activo" value={fila.activo ? "si" : "no"} />
+      <input type="hidden" name="requiere_habitacion" value={fila.requiere_habitacion ? "no" : "si"} />
+      <Boton type="submit" variante="secundario" disabled={pendiente}>
+        {fila.requiere_habitacion ? "No pedir habitación" : "Pedir habitación"}
+      </Boton>
+      <Resultado estado={estado} />
+    </form>
+  );
+}
+
+export function FilaCausa({ fila }: { fila: FilaDeCausa }) {
   return (
     <li className={`flex flex-col gap-2 ${TARJETA}`}>
-      <span className="flex items-center gap-2 font-semibold">
+      <span className="flex flex-wrap items-center gap-2 font-semibold">
         {fila.nombre}
         <Estado activo={fila.activo} />
+        {fila.requiere_habitacion ? (
+          <span className="rounded-full bg-teal-100 px-2 py-0.5 text-xs font-medium text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+            Requiere habitación
+          </span>
+        ) : null}
       </span>
       <Editar fila={fila} accion={guardarCausa} />
+      <MarcaHabitacion fila={fila} />
     </li>
   );
 }
@@ -144,6 +169,16 @@ export function NuevaCausa() {
           <option value="baja">Bajas</option>
           <option value="perdida">Pérdidas</option>
         </select>
+      </label>
+      <label className="flex min-h-11 cursor-pointer items-center gap-3">
+        <input
+          type="checkbox"
+          name="requiere_habitacion"
+          value="si"
+          defaultChecked={Boolean(estado.error) && estado.valores?.requiere_habitacion === "si"}
+          className="size-5 accent-teal-700"
+        />
+        <span className={ETIQUETA}>Requiere habitación</span>
       </label>
       <Resultado estado={estado} />
       <Boton type="submit" disabled={pendiente}>

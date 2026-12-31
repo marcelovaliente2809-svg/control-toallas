@@ -8,6 +8,8 @@ import {
 } from "@/lib/dominio/movimientos";
 
 export const CANTIDAD_MAXIMA = 100_000;
+/** Igual que el CHECK de movimientos.habitacion. */
+export const LARGO_HABITACION = 20;
 
 export const textoOpcional = (max: number) =>
   z
@@ -59,6 +61,8 @@ export const esquemaLote = z
     causa_id: z.uuid({ error: "Causa inválida" }).optional(),
     origen: z.enum(UBICACIONES, { error: "Ubicación inválida" }).optional(),
     nota: textoOpcional(500),
+    // Si la causa la exige lo decide la base (registrar_lote).
+    habitacion: textoOpcional(LARGO_HABITACION),
   })
   .superRefine((v, ctx) => {
     const falla = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -68,6 +72,7 @@ export const esquemaLote = z
     } else {
       if (v.origen) falla("El origen solo se indica en bajas y pérdidas");
       if (v.causa_id) falla("Solo las bajas y pérdidas llevan causa");
+      if (v.habitacion) falla("Solo las bajas y pérdidas llevan habitación");
     }
     if (new Set(v.lineas.map((l) => l.tipo_toalla_id)).size !== v.lineas.length) {
       falla("Hay un tipo de toalla repetido");

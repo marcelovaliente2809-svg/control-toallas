@@ -55,7 +55,7 @@ export function Navegacion({ rol, disposicion }: { rol: Rol; disposicion: "later
               href={e.href}
               aria-current={activo(e.href) ? "page" : undefined}
               className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium ${
-                activo(e.href) ? "text-teal-700 dark:text-teal-400" : "text-slate-600 dark:text-slate-400"
+                activo(e.href) ? "text-teal-700 dark:text-teal-400" : "text-suave dark:text-slate-400"
               }`}
             >
               <Icono nombre={e.icono} />
