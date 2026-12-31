@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Cargando } from "@/components/Cargando";
+import { REJILLA } from "@/components/estilos";
 import { requerirRol } from "@/lib/auth/sesion";
 import { esRol } from "@/lib/dominio/roles";
 import { formatoFecha } from "@/lib/dominio/formato";
@@ -15,7 +16,7 @@ export default function PaginaUsuarios() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">Usuarios</h1>
+        <h1 className="text-2xl font-bold text-slate-900 lg:text-3xl dark:text-slate-50">Usuarios</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           No hay registro público: solo tú puedes crear cuentas. Para quitar un acceso, desactiva al usuario (no se borra, para conservar su historia).
         </p>
@@ -70,7 +71,7 @@ async function Usuarios() {
             No se pudieron cargar los usuarios: {errorPerfiles.message}
           </p>
         ) : (
-          <ul className="flex flex-col gap-3">
+          <ul className={REJILLA}>
             {(perfiles ?? []).map((p) =>
               esRol(p.rol) ? (
                 <FilaUsuario

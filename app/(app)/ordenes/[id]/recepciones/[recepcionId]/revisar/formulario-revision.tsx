@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { Dato } from "@/components/Dato";
-import { CONTROL, ENLACE_BOTON_PRIMARIO, ETIQUETA, TARJETA } from "@/components/estilos";
+import { ACCION, CONTROL, ENLACE_BOTON_PRIMARIO, ETIQUETA, TARJETA } from "@/components/estilos";
 import { Reiniciable } from "@/components/Reiniciable";
 import { formatoMoneda } from "@/lib/dominio/formato";
 import {
@@ -221,7 +221,9 @@ function Pasos({ ordenId, recepcionId, lineas, reiniciar }: Props & { reiniciar:
 
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
-      <Boton type="submit">Revisar</Boton>
+      <Boton type="submit" className={ACCION}>
+        Revisar
+      </Boton>
     </form>
   );
 }

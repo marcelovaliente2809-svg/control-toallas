@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Cargando } from "@/components/Cargando";
 import { Encabezado } from "@/components/Encabezado";
-import { TARJETA } from "@/components/estilos";
+import { REJILLA_TRIPLE, TARJETA } from "@/components/estilos";
 import { requerirRol } from "@/lib/auth/sesion";
 
 export const metadata: Metadata = { title: "Administración · Control de toallas" };
@@ -27,7 +27,7 @@ export default function PaginaAdmin() {
 async function Secciones() {
   await requerirRol("admin");
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className={REJILLA_TRIPLE}>
       {SECCIONES.map((s) => (
         <li key={s.href}>
           <Link href={s.href} className={`flex min-h-16 flex-col justify-center ${TARJETA}`}>

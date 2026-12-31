@@ -26,7 +26,7 @@ Copia `.env.example` a `.env.local` y rellénalo desde **Project Settings → AP
 ```bash
 npx supabase login
 npx supabase link --project-ref TU_REF      # el REF es lo que va antes de .supabase.co
-npx supabase db push
+npm run db:push                             # aplica las migraciones al proyecto enlazado
 npm run db:types                            # genera lib/supabase/database.types.ts
 ```
 Alternativa sin CLI: pega en **SQL Editor** los archivos de `supabase/migrations/` que falten, en orden.

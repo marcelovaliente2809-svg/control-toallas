@@ -6,7 +6,7 @@ import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { CampoFecha } from "@/components/CampoFecha";
 import { Dato } from "@/components/Dato";
-import { CONTROL, ENLACE_BOTON, ETIQUETA, TARJETA } from "@/components/estilos";
+import { ACCION, ANGOSTO, CAMPOS, CONTROL, ENLACE_BOTON, ETIQUETA, REJILLA, TARJETA } from "@/components/estilos";
 import { Reiniciable } from "@/components/Reiniciable";
 import { SelectorCantidad } from "@/components/SelectorCantidad";
 import { desdeCampoFechaHora } from "@/lib/dominio/fechas";
@@ -15,6 +15,7 @@ import {
   esBajaOPerdida,
   ETIQUETA_TIPO,
   ETIQUETA_UBICACION,
+  LUGAR_UBICACION,
   RUTA_TIPO,
   type TipoRegistrable,
   type Ubicacion,
@@ -107,7 +108,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
   if (paso !== "editar") {
     const isoFecha = fecha ? desdeCampoFechaHora(fecha) : null;
     return (
-      <div className="flex flex-col gap-4">
+      <div className={`flex flex-col gap-4 ${ANGOSTO}`}>
         {paso === "listo" ? <Aviso tipo="exito">{ETIQUETA_TIPO[tipo]}: registro guardado.</Aviso> : null}
         <section aria-label="Resumen" className={TARJETA}>
           <h2 className="mb-1 text-lg font-semibold">{paso === "listo" ? "Se registró" : "Revisa antes de guardar"}</h2>
@@ -166,7 +167,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
   return (
     <form onSubmit={revisar} className="flex flex-col gap-5" noValidate>
       {esBajaOPerdida(tipo) ? (
-        <>
+        <div className={CAMPOS}>
           <fieldset>
             <legend className={`mb-1.5 ${ETIQUETA}`}>¿De dónde salen?</legend>
             <div className="flex gap-2">
@@ -199,13 +200,13 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
             </select>
           </label>
           {causas.length === 0 ? <Aviso tipo="alerta">No hay causas activas. Pide al admin que agregue una.</Aviso> : null}
-        </>
+        </div>
       ) : null}
 
       {toallas.length === 0 ? (
         <Aviso tipo="alerta">No hay tipos de toalla activos. Pide al admin que active uno.</Aviso>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className={REJILLA}>
           {toallas.map((t) => {
             const hay = disponible(t);
             const cantidad = Number(cantidades[t.id] ?? 0);
@@ -218,7 +219,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
                   </label>
                   {hay !== null && origen ? (
                     <span className={`text-xs ${falta ? "font-semibold text-red-600 dark:text-red-400" : "text-slate-500"}`}>
-                      Hay {hay} en {ETIQUETA_UBICACION[origen].toLowerCase()}
+                      Hay {hay} en {LUGAR_UBICACION[origen]}
                     </span>
                   ) : null}
                 </div>
@@ -235,6 +236,7 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
         </ul>
       )}
 
+      <div className={CAMPOS}>
       <CampoFecha valor={fecha} onCambiar={setFecha} minima={fechaMinima} />
 
       <label className="flex flex-col gap-1.5">
@@ -247,10 +249,11 @@ function Pasos({ tipo, toallas, origenes, causas, fechaMinima, reiniciar }: Prop
           className={`${CONTROL} h-auto py-2`}
         />
       </label>
+      </div>
 
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
-      <Boton type="submit" disabled={toallas.length === 0}>
+      <Boton type="submit" disabled={toallas.length === 0} className={ACCION}>
         Revisar
       </Boton>
     </form>

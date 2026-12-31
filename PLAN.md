@@ -8,7 +8,7 @@ Web para controlar el inventario de toallas entre **compras** y **housekeeping**
 |---|---|
 | Alcance | Un solo hotel (sin tabla de sedes). |
 | Tipos de toalla | Catálogo editable por admin (baño, mano, piso, piscina…). Se desactivan, no se borran. |
-| Ubicaciones | Fijas: `bodega`, `en_uso`, `lavanderia`. "En uso" es una sola ubicación. |
+| Ubicaciones | Fijas: `bodega`, `en_uso`, `lavanderia`. `en_uso` es una sola ubicación y en pantalla se llama "En habitación". |
 | Ciclo | bodega → en uso → lavandería → **siempre** vuelve a bodega. |
 | Saldo | Nunca se guarda ni se edita. Se calcula sumando movimientos. |
 | Movimientos | Solo se insertan. No se editan ni se borran. Un error se corrige con un movimiento de **reversión**. |
@@ -214,7 +214,7 @@ Diseño *mobile-first*: botones grandes, una acción por pantalla, selector num�
 | `/movimientos` | todos | Lista con filtros (fecha, tipo, tipo de toalla, usuario). Las reversiones se ven tachadas y enlazadas. |
 | `/movimientos/[id]` | todos | Detalle. El admin ve el botón **Revertir** (pide motivo). |
 | `/conteos` | compras, HK, admin | Conteos por mes con su estado. Botón "Iniciar conteo del mes". |
-| `/conteos/[id]` | compras, HK, admin | Llenado por ubicación (pestañas bodega / en uso / lavandería) × tipo. Se guarda como borrador. |
+| `/conteos/[id]` | compras, HK, admin | Llenado por ubicación (pestañas bodega / en habitación / lavandería) × tipo. Se guarda como borrador. |
 | `/conteos/[id]/revision` | admin | Tabla contado vs. sistema vs. diferencia, en rojo si falta y en verde si sobra, con el valor de la diferencia. Botones **Aprobar** (genera ajustes) y **Rechazar** (con nota). |
 | `/reportes/perdidas` | compras, admin | Selector de mes. Resumen por tipo y causa con cantidad y monto: bajas, pérdidas reportadas, diferencias de conteo y total. Tendencia de 12 meses que incluye el histórico, distinguiendo registrado y estimado. Botón **Exportar a Excel**. |
 | `/historico` | compras (ver), admin | Lista y formulario de totales mensuales previos, con etiqueta Registrado / Estimado. |
@@ -231,7 +231,7 @@ Lo genera un *route handler* en el servidor con `exceljs`, y tiene tres hojas:
 ## 5. Flujos clave
 
 ### 5.1 Uso diario
-Compras crea la orden de compra y housekeeping la recibe cuando llega (§5.5). Housekeeping registra la entrega (bodega → en uso), el envío a lavandería (en uso → lavandería) y el retorno (lavandería → bodega). Cuando una toalla se daña o desaparece, se registra una baja o pérdida con su causa.
+Compras crea la orden de compra y housekeeping la recibe cuando llega (§5.5). Housekeeping registra la entrega (bodega → habitación), el envío a lavandería (habitación → lavandería) y el retorno (lavandería → bodega). Cuando una toalla se daña o desaparece, se registra una baja o pérdida con su causa.
 
 ### 5.2 Corrección de errores
 Los movimientos no se editan. El admin abre el movimiento equivocado y elige **Revertir** indicando un motivo. Se crea el movimiento inverso, enlazado al original, y luego se registra el correcto.
@@ -295,4 +295,4 @@ supabase/
 | **5. Reportes** | Reporte mensual de pérdidas, valorización, export Excel, histórico registrado/estimado y tendencia. | El Excel cuadra con la pantalla. El histórico no altera ningún saldo. |
 | **6. Salida a producción** | Pulido mobile, e2e con Playwright, despliegue, conteo inicial real, guía corta de uso para cada rol. | El equipo opera un mes completo y cierra su primer conteo. |
 
-Mejoras posibles después: subdividir "en uso" por piso, alertas de stock mínimo en bodega, PWA instalable y uso sin conexión, foto adjunta en bajas.
+Mejoras posibles después: subdividir "en habitación" por piso, alertas de stock mínimo en bodega, PWA instalable y uso sin conexión, foto adjunta en bajas.

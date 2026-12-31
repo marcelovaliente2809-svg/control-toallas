@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AccesosRegistro } from "@/components/AccesosRegistro";
 import { Cargando } from "@/components/Cargando";
-import { TARJETA } from "@/components/estilos";
+import { REJILLA, TARJETA } from "@/components/estilos";
 import { requerirPerfil } from "@/lib/auth/sesion";
 import { leerCostosPromedio, leerSaldos, leerTipos } from "@/lib/datos/consultas";
 import { contarOrdenesPorRecibir, contarRecepcionesPorRevisar, leerEnPedido } from "@/lib/datos/ordenes";
@@ -56,10 +56,10 @@ async function Tablero() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">Hola, {perfil.nombre}</h1>
+      <h1 className="text-2xl font-bold text-slate-900 lg:text-3xl dark:text-slate-50">Hola, {perfil.nombre}</h1>
 
       {avisos.length > 0 ? (
-        <ul className="flex flex-col gap-2">
+        <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
           {avisos.map((a) => (
             <li key={a.href}>
               <Link
@@ -81,12 +81,13 @@ async function Tablero() {
         <ul className="grid grid-cols-3 gap-2">
           {UBICACIONES.map((u) => (
             <li key={u} className={`text-center ${TARJETA} px-2`}>
-              <p className="text-2xl font-bold tabular-nums">{cifra(totales[u])}</p>
-              <p className="text-xs text-slate-600 dark:text-slate-400">{ETIQUETA_UBICACION[u]}</p>
+              <p className="text-2xl font-bold tabular-nums lg:text-4xl">{cifra(totales[u])}</p>
+              <p className="text-xs text-slate-600 lg:text-base dark:text-slate-400">{ETIQUETA_UBICACION[u]}</p>
             </li>
           ))}
         </ul>
-        <div className={`mt-2 flex items-center justify-between gap-3 ${TARJETA} py-3`}>
+        <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
+        <div className={`flex items-center justify-between gap-3 ${TARJETA} py-3`}>
           <p className="text-sm">
             <span className="text-lg font-bold tabular-nums">{cifra(total)}</span> toallas en total
           </p>
@@ -96,14 +97,9 @@ async function Tablero() {
             </p>
           ) : null}
         </div>
-        {valor && valor.sinCosto.length > 0 ? (
-          <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
-            El valor no incluye {valor.sinCosto.join(", ")}: no tienen costo registrado.
-          </p>
-        ) : null}
         <Link
           href="/ordenes"
-          className="mt-2 flex min-h-11 items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 px-4 py-3 dark:border-slate-700"
+          className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 px-4 py-3 dark:border-slate-700"
         >
           <span className="text-sm">
             <span className="font-semibold">En pedido</span>
@@ -111,6 +107,12 @@ async function Tablero() {
           </span>
           <span className="text-2xl font-bold tabular-nums">{cifra(totalEnPedido)}</span>
         </Link>
+        </div>
+        {valor && valor.sinCosto.length > 0 ? (
+          <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+            El valor no incluye {valor.sinCosto.join(", ")}: no tienen costo registrado.
+          </p>
+        ) : null}
       </section>
 
       <section aria-labelledby="titulo-registrar">
@@ -124,7 +126,7 @@ async function Tablero() {
         <h2 id="titulo-tipos" className={TITULO}>
           Por tipo de toalla
         </h2>
-        <ul className="flex flex-col gap-3">
+        <ul className={REJILLA}>
           {renglones.map(({ tipo, cantidades, total: totalTipo, enPedido: pedido }) => {
             const costo = costos?.get(tipo.id);
             return (

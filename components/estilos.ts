@@ -1,4 +1,21 @@
 // Clases compartidas. Todo lo que se toca mide al menos 44px (CLAUDE.md).
+// En escritorio (lg) las pantallas usan rejillas; el celular queda en una columna.
+
+/** Lista de tarjetas: una columna en el celular, dos en escritorio. */
+export const REJILLA = "grid grid-cols-1 gap-3 lg:grid-cols-2";
+
+/** Lista de tarjetas cortas: hasta tres columnas en pantallas anchas. */
+export const REJILLA_TRIPLE = "grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-3";
+
+/** Campos de un formulario, lado a lado en escritorio. */
+export const CAMPOS = "grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start";
+
+/** Botón principal de un formulario: en escritorio no ocupa todo el ancho. */
+export const ACCION = "lg:min-w-72 lg:self-start";
+
+/** Resúmenes y confirmaciones: a todo lo ancho, la etiqueta quedaría lejos del valor. */
+export const ANGOSTO = "lg:max-w-2xl";
+
 export const CONTROL =
   "h-12 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 shadow-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100";
 

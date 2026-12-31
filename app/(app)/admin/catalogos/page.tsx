@@ -9,6 +9,8 @@ import { FilaCausa, FilaTipo, NuevaCausa, NuevoTipo } from "./formularios";
 export const metadata: Metadata = { title: "Catálogos · Control de toallas" };
 
 const TITULO = "text-lg font-semibold text-slate-900 dark:text-slate-50";
+// Cada tarjeta trae campo y botón en la misma fila: a 1024px dos columnas recortan el nombre.
+const LISTA = "grid grid-cols-1 gap-3 xl:grid-cols-2 2xl:grid-cols-3";
 
 export default function PaginaCatalogos() {
   return (
@@ -32,7 +34,7 @@ async function Catalogos() {
         <h2 id="titulo-tipos" className={TITULO}>
           Tipos de toalla
         </h2>
-        <ul className="flex flex-col gap-3">
+        <ul className={LISTA}>
           {tipos.map((t, i) => (
             <FilaTipo key={t.id} fila={t} enSistema={enSistema(t.id)} primero={i === 0} ultimo={i === tipos.length - 1} />
           ))}
@@ -45,7 +47,7 @@ async function Catalogos() {
           <h2 id={`titulo-${grupo}`} className={TITULO}>
             {grupo === "baja" ? "Causas de baja" : "Causas de pérdida"}
           </h2>
-          <ul className="flex flex-col gap-3">
+          <ul className={LISTA}>
             {causas
               .filter((c) => c.aplica_a === grupo)
               .map((c) => (

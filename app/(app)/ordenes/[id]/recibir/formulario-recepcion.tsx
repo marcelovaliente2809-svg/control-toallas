@@ -6,7 +6,7 @@ import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { CampoFecha } from "@/components/CampoFecha";
 import { Dato } from "@/components/Dato";
-import { CONTROL, ENLACE_BOTON, ENLACE_BOTON_PRIMARIO, ETIQUETA, TARJETA } from "@/components/estilos";
+import { ACCION, ANGOSTO, CAMPOS, CONTROL, ENLACE_BOTON, ENLACE_BOTON_PRIMARIO, ETIQUETA, REJILLA, TARJETA } from "@/components/estilos";
 import { Reiniciable } from "@/components/Reiniciable";
 import { SelectorCantidad } from "@/components/SelectorCantidad";
 import { desdeCampoFechaHora } from "@/lib/dominio/fechas";
@@ -90,7 +90,7 @@ function Pasos({ ordenId, toallas, fechaMinima }: Props) {
   if (resumen) {
     const isoFecha = fecha ? desdeCampoFechaHora(fecha) : null;
     return (
-      <div className="flex flex-col gap-4">
+      <div className={`flex flex-col gap-4 ${ANGOSTO}`}>
         {guardado ? <Aviso tipo="exito">Recepción guardada. Las toallas ya están en bodega.</Aviso> : null}
         <section aria-label="Resumen" className={TARJETA}>
           <h2 className="mb-1 text-lg font-semibold">{guardado ? "Se recibió" : "Revisa antes de guardar"}</h2>
@@ -154,7 +154,7 @@ function Pasos({ ordenId, toallas, fechaMinima }: Props) {
 
   return (
     <form onSubmit={revisar} className="flex flex-col gap-5" noValidate>
-      <ul className="flex flex-col gap-3">
+      <ul className={REJILLA}>
         {abiertas.map((t) => {
           const excede = Number(cantidades[t.id] ?? 0) > t.pendiente;
           return (
@@ -179,6 +179,7 @@ function Pasos({ ordenId, toallas, fechaMinima }: Props) {
         })}
       </ul>
 
+      <div className={CAMPOS}>
       <label className="flex flex-col gap-1.5">
         <span className={ETIQUETA}>N° de guía o remito (opcional)</span>
         <input value={documento} onChange={(e) => setDocumento(e.target.value)} maxLength={60} className={CONTROL} />
@@ -186,7 +187,7 @@ function Pasos({ ordenId, toallas, fechaMinima }: Props) {
 
       <CampoFecha valor={fecha} onCambiar={setFecha} minima={fechaMinima} />
 
-      <label className="flex flex-col gap-1.5">
+      <label className="flex flex-col gap-1.5 lg:col-span-2">
         <span className={ETIQUETA}>Nota (opcional)</span>
         <textarea
           value={nota}
@@ -197,10 +198,13 @@ function Pasos({ ordenId, toallas, fechaMinima }: Props) {
           className={`${CONTROL} h-auto py-2`}
         />
       </label>
+      </div>
 
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
-      <Boton type="submit">Revisar</Boton>
+      <Boton type="submit" className={ACCION}>
+        Revisar
+      </Boton>
     </form>
   );
 }

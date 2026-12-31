@@ -112,7 +112,7 @@ export function FilaCausa({ fila }: { fila: Fila }) {
 export function NuevoTipo() {
   const [estado, enviar, pendiente] = useActionState(guardarTipoToalla, INICIAL);
   return (
-    <form action={enviar} className={`flex flex-col gap-3 ${TARJETA}`}>
+    <form action={enviar} className={`flex flex-col gap-3 lg:max-w-xl ${TARJETA}`}>
       <input type="hidden" name="activo" value="si" />
       <label className="flex flex-col gap-1.5">
         <span className={ETIQUETA}>Nuevo tipo de toalla</span>
@@ -129,7 +129,7 @@ export function NuevoTipo() {
 export function NuevaCausa() {
   const [estado, enviar, pendiente] = useActionState(guardarCausa, INICIAL);
   return (
-    <form action={enviar} className={`flex flex-col gap-3 ${TARJETA}`}>
+    <form action={enviar} className={`flex flex-col gap-3 lg:max-w-xl ${TARJETA}`}>
       <input type="hidden" name="activo" value="si" />
       <label className="flex flex-col gap-1.5">
         <span className={ETIQUETA}>Nueva causa</span>

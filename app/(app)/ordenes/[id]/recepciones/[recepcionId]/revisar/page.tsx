@@ -57,7 +57,7 @@ async function Contenido({ params }: Props) {
       <Link href={`/ordenes/${id}`} className="inline-flex min-h-11 items-center self-start text-sm font-medium text-teal-700 dark:text-teal-400">
         ← {numeroOrden(recepcion.orden_numero)}
       </Link>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 lg:justify-start">
         <Encabezado
           titulo="Revisar recepción"
           descripcion={`${formatoFechaHora(recepcion.fecha_recepcion)} · ${persona(recepcion.creado_por)}`}
@@ -67,11 +67,14 @@ async function Contenido({ params }: Props) {
       {recepcion.documento_ref ? <p className="text-sm">Guía: {recepcion.documento_ref}</p> : null}
       {recepcion.nota ? <p className="text-sm break-words">Nota de quien recibió: {recepcion.nota}</p> : null}
 
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
+      <div className="min-w-0">
       {recepcion.revertida ? (
         <p className="text-sm text-slate-500">Esta recepción fue revertida: no hay nada que revisar.</p>
       ) : (
         <FormularioRevision ordenId={id} recepcionId={recepcionId} lineas={lineas} />
       )}
+      </div>
 
       {revisiones.length > 0 ? (
         <section aria-labelledby="titulo-historial">
@@ -99,6 +102,7 @@ async function Contenido({ params }: Props) {
           </ul>
         </section>
       ) : null}
+      </div>
     </div>
   );
 }

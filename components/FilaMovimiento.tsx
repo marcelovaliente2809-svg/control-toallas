@@ -43,7 +43,7 @@ export function FilaMovimiento({ m, toalla, persona, conCostos }: Props) {
           <span className="text-xl font-bold tabular-nums">{m.cantidad}</span>
         </span>
         <span className="flex items-baseline justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <span className="min-w-0 truncate">
+          <span className="min-w-0 break-words">
             {rutaDe(m)} · {persona}
           </span>
           {conCostos && m.costo_vigente !== null ? (

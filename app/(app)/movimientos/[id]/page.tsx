@@ -71,11 +71,12 @@ async function Detalle({ params }: Props) {
       <Link href="/movimientos" className="inline-flex min-h-11 items-center self-start text-sm font-medium text-teal-700 dark:text-teal-400">
         ← Movimientos
       </Link>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 lg:justify-start">
         <Encabezado titulo={ETIQUETA_TIPO[m.tipo]} />
         <Etiquetas m={m} />
       </div>
 
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
       <dl className={`grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm ${TARJETA}`}>
         {filas.map(([nombre, valor]) =>
           valor ? (
@@ -89,6 +90,7 @@ async function Detalle({ params }: Props) {
         )}
       </dl>
 
+      <div className="flex flex-col gap-4">
       {recepcion ? (
         <Link href={`/ordenes/${recepcion.orden_id}`} className="inline-flex min-h-11 items-center self-start font-medium text-teal-700 underline dark:text-teal-400">
           Ver la orden {numeroOrden(recepcion.orden_numero)}
@@ -122,6 +124,8 @@ async function Detalle({ params }: Props) {
       ) : null}
 
       {puedeRevertir(perfil.rol, m) ? <FormularioReversion key={m.id} id={m.id} /> : null}
+      </div>
+      </div>
     </div>
   );
 }

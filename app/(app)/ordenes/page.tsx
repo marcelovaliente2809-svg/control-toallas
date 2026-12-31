@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Cargando } from "@/components/Cargando";
 import { Encabezado } from "@/components/Encabezado";
-import { ENLACE_BOTON_PRIMARIO, TARJETA } from "@/components/estilos";
+import { ENLACE_BOTON_PRIMARIO, REJILLA_TRIPLE, TARJETA } from "@/components/estilos";
 import { InsigniaEstado } from "@/components/Insignias";
 import { requerirPerfil } from "@/lib/auth/sesion";
 import { leerOrdenes, ORDENES_POR_LISTA } from "@/lib/datos/ordenes";
@@ -43,12 +43,12 @@ async function Lista({ searchParams }: Props) {
   return (
     <>
       {puedeCrearOrden(perfil.rol) ? (
-        <Link href="/ordenes/nueva" className={ENLACE_BOTON_PRIMARIO}>
+        <Link href="/ordenes/nueva" className={`${ENLACE_BOTON_PRIMARIO} lg:self-start`}>
           Nueva orden de compra
         </Link>
       ) : null}
 
-      <nav aria-label="Filtrar órdenes" className="flex gap-2">
+      <nav aria-label="Filtrar órdenes" className="flex gap-2 lg:max-w-xl">
         {filtros.map((f) => (
           <Link
             key={f}
@@ -66,7 +66,7 @@ async function Lista({ searchParams }: Props) {
       {ordenes.length === 0 ? (
         <p className="py-6 text-center text-sm text-slate-500">{VACIO[ver]}</p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className={REJILLA_TRIPLE}>
           {ordenes.map((o) => (
             <li key={o.id}>
               <Link href={`/ordenes/${o.id}`} className={`block ${TARJETA}`}>

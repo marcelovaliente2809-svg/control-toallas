@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { Aviso } from "@/components/Aviso";
 import { Boton } from "@/components/Boton";
 import { Dato } from "@/components/Dato";
-import { CONTROL, ENLACE_BOTON, ENLACE_BOTON_PRIMARIO, ETIQUETA, TARJETA } from "@/components/estilos";
+import { ACCION, ANGOSTO, CAMPOS, CONTROL, ENLACE_BOTON, ENLACE_BOTON_PRIMARIO, ETIQUETA, REJILLA, TARJETA } from "@/components/estilos";
 import { Reiniciable } from "@/components/Reiniciable";
 import { SelectorCantidad } from "@/components/SelectorCantidad";
 import { formatoDia, formatoMoneda } from "@/lib/dominio/formato";
@@ -87,7 +87,7 @@ function Pasos({ toallas, hoy, reiniciar }: Props & { reiniciar: () => void }) {
 
   if (paso === "confirmar") {
     return (
-      <div className="flex flex-col gap-4">
+      <div className={`flex flex-col gap-4 ${ANGOSTO}`}>
         {creada ? <Aviso tipo="exito">Orden creada. Queda en pedido: todavía no suma a bodega.</Aviso> : null}
         <section aria-label="Resumen" className={TARJETA}>
           <h2 className="mb-3 text-lg font-semibold">{creada ? "Se pidió" : "Revisa antes de guardar"}</h2>
@@ -154,7 +154,7 @@ function Pasos({ toallas, hoy, reiniciar }: Props & { reiniciar: () => void }) {
       {toallas.length === 0 ? (
         <Aviso tipo="alerta">No hay tipos de toalla activos. Pide al admin que active uno.</Aviso>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className={REJILLA}>
           {toallas.map((t) => (
             <li key={t.id} className={TARJETA}>
               <label htmlFor={`cantidad-${t.id}`} className="mb-2 block font-semibold">
@@ -187,6 +187,7 @@ function Pasos({ toallas, hoy, reiniciar }: Props & { reiniciar: () => void }) {
 
       {elegidas.length > 0 ? <p className="text-right text-sm font-semibold">Total: {formatoMoneda(total)}</p> : null}
 
+      <div className={CAMPOS}>
       <label className="flex flex-col gap-1.5">
         <span className={ETIQUETA}>Proveedor (opcional)</span>
         <input value={proveedor} onChange={(e) => setProveedor(e.target.value)} maxLength={120} className={CONTROL} />
@@ -199,7 +200,7 @@ function Pasos({ toallas, hoy, reiniciar }: Props & { reiniciar: () => void }) {
         <span className={ETIQUETA}>Fecha del pedido</span>
         <input type="date" value={fecha} max={hoy} onChange={(e) => setFecha(e.target.value)} className={CONTROL} />
       </label>
-      <label className="flex flex-col gap-1.5">
+      <label className="flex flex-col gap-1.5 lg:col-span-2">
         <span className={ETIQUETA}>Nota (opcional)</span>
         <textarea
           value={nota}
@@ -210,10 +211,11 @@ function Pasos({ toallas, hoy, reiniciar }: Props & { reiniciar: () => void }) {
         />
         <span className="text-xs text-slate-500">{AVISO_NOTA}</span>
       </label>
+      </div>
 
       {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
-      <Boton type="submit" disabled={toallas.length === 0}>
+      <Boton type="submit" disabled={toallas.length === 0} className={ACCION}>
         Revisar
       </Boton>
     </form>

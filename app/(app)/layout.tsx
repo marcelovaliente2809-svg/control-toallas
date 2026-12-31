@@ -48,7 +48,7 @@ async function ConSesion({ children }: { children: ReactNode }) {
           </form>
         </header>
 
-        <main className="mx-auto w-full max-w-3xl flex-1 p-4 md:p-8">{children}</main>
+        <main className="mx-auto w-full max-w-3xl flex-1 p-4 md:p-8 lg:max-w-7xl">{children}</main>
       </div>
 
       {/* Celular: barra inferior */}

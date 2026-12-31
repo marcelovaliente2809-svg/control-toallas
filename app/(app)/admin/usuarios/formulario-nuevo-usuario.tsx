@@ -14,7 +14,7 @@ export function FormularioNuevoUsuario() {
 
   return (
     // key: tras un éxito, el formulario se vuelve a montar vacío
-    <form key={estado.exito ?? "nuevo"} action={accion} className="flex flex-col gap-4" noValidate>
+    <form key={estado.exito ?? "nuevo"} action={accion} className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start" noValidate>
       <Campo etiqueta="Nombre" name="nombre" autoComplete="off" defaultValue={estado.valores?.nombre} error={estado.campos?.nombre} required />
       <Campo etiqueta="Correo" name="email" type="email" inputMode="email" autoComplete="off" autoCapitalize="none" defaultValue={estado.valores?.email} error={estado.campos?.email} required />
       <Campo
@@ -47,13 +47,13 @@ export function FormularioNuevoUsuario() {
       </div>
 
       {estado.error ? (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{estado.error}</p>
+        <p role="alert" className="rounded-lg bg-red-50 px-3 lg:col-span-2 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{estado.error}</p>
       ) : null}
       {estado.exito ? (
-        <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">{estado.exito}</p>
+        <p role="status" className="rounded-lg bg-emerald-50 px-3 lg:col-span-2 py-2 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">{estado.exito}</p>
       ) : null}
 
-      <Boton type="submit" disabled={pendiente}>{pendiente ? "Creando…" : "Crear usuario"}</Boton>
+      <Boton type="submit" disabled={pendiente} className="lg:col-span-2 lg:min-w-72 lg:justify-self-start">{pendiente ? "Creando…" : "Crear usuario"}</Boton>
     </form>
   );
 }

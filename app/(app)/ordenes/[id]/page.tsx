@@ -63,11 +63,13 @@ async function Detalle({ params }: Props) {
       <Link href="/ordenes" className="inline-flex min-h-11 items-center self-start text-sm font-medium text-teal-700 dark:text-teal-400">
         ← Órdenes
       </Link>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 lg:justify-start">
         <Encabezado titulo={numeroOrden(orden.numero)} />
         <InsigniaEstado estado={orden.estado} />
       </div>
 
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
+      <div className="flex min-w-0 flex-col gap-5">
       <dl className={`grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm ${TARJETA}`}>
         {datos.map(([nombre, valor]) =>
           valor ? (
@@ -109,6 +111,9 @@ async function Detalle({ params }: Props) {
         </ul>
       </section>
 
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-5">
       <section aria-labelledby="titulo-recepciones">
         <h2 id="titulo-recepciones" className={TITULO}>
           Recepciones
@@ -186,6 +191,8 @@ async function Detalle({ params }: Props) {
             .map((l) => ({ id: l.tipo_toalla_id, nombre: toalla(l.tipo_toalla_id), pendiente: l.pendiente }))}
         />
       ) : null}
+      </div>
+      </div>
     </div>
   );
 }

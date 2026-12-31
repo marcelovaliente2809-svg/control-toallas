@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:db": "node scripts/test-db.mjs",
     "db:link": "supabase link",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
     "db:types": "supabase gen types typescript --linked > lib/supabase/database.types.ts"
   },
   "dependencies": {

@@ -58,6 +58,8 @@ select is(public.t_saldos(), '170,20,5', 'el ciclo completo deja los saldos corr
 select is(
   (select public.costo_promedio(id) from public.tipos_toalla where nombre = 'Toalla de mano'),
   null, 'housekeeping no obtiene el costo promedio');
+select throws_like($$ select public.registrar_lote('envio_lavanderia', public.t_linea(1000)) $$,
+  '%en habitación: hay 20%', 'el error llama «habitación» a en_uso');
 
 -- ------------------------------------------------------------------- admin
 reset role;

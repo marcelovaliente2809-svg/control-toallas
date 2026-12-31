@@ -9,8 +9,15 @@ export type Ubicacion = (typeof UBICACIONES)[number];
 
 export const ETIQUETA_UBICACION: Record<Ubicacion, string> = {
   bodega: "Bodega",
-  en_uso: "En uso",
+  en_uso: "En habitación",
   lavanderia: "Lavandería",
+};
+
+/** El nombre del lugar dentro de una frase: "hay 5 en habitación". */
+export const LUGAR_UBICACION: Record<Ubicacion, string> = {
+  bodega: "bodega",
+  en_uso: "habitación",
+  lavanderia: "lavandería",
 };
 
 /** Los que se pueden registrar a mano. 'ajuste' solo nace de un conteo aprobado. */
@@ -37,8 +44,8 @@ export const ETIQUETA_TIPO: Record<TipoMovimiento, string> = {
 };
 
 export const DESCRIPCION_TIPO: Record<TipoRegistrable, string> = {
-  entrega: "De bodega a en uso",
-  envio_lavanderia: "De en uso a lavandería",
+  entrega: "De bodega a habitación",
+  envio_lavanderia: "De habitación a lavandería",
   retorno: "De lavandería a bodega",
   baja: "Desgaste, mancha o rotura",
   perdida: "Faltan toallas",
