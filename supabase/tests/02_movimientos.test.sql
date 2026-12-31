@@ -18,13 +18,24 @@ create function public.t_saldos() returns text language sql as $$
   select string_agg(cantidad::text, ',' order by ubicacion) from public.v_saldos
   where tipo_toalla_id = (select id from public.tipos_toalla where nombre = 'Toalla de mano')
 $$;
-grant execute on function public.t_linea(int, numeric), public.t_saldos() to authenticated;
+-- Pide y recibe (el admin puede hacer las dos cosas)
+create function public.t_comprar(p_cantidad int, p_costo numeric) returns void language sql as $$
+  select public.registrar_recepcion(
+    public.crear_orden_compra(public.t_linea(p_cantidad, p_costo)),
+    public.t_linea(p_cantidad));
+$$;
+grant execute on function public.t_linea(int, numeric), public.t_saldos(), public.t_comprar(int, numeric) to authenticated;
+
+-- ------------------------------------------------------------------- admin
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000002a1","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$ select public.t_comprar(100, 2.50) $$, 'compra recibida de 100 a 2.50');
+select lives_ok($$ select public.t_comprar(100, 3.50) $$, 'compra recibida de 100 a 3.50');
 
 -- ----------------------------------------------------------------- compras
+reset role;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000002b1","role":"authenticated"}', true);
 set local role authenticated;
-select lives_ok($$ select public.registrar_lote('compra', public.t_linea(100, 2.50)) $$, 'compra de 100 a 2.50');
-select lives_ok($$ select public.registrar_lote('compra', public.t_linea(100, 3.50)) $$, 'compra de 100 a 3.50');
 select is(
   (select public.costo_promedio(id) from public.tipos_toalla where nombre = 'Toalla de mano'),
   3.00, 'costo promedio ponderado');

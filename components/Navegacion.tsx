@@ -10,6 +10,8 @@ const ICONOS = {
   inicio: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10",
   registrar: "M12 8v8M8 12h8M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
   movimientos: "M7 4 4 7l3 3M4 7h13M17 14l3 3-3 3M20 17H7",
+  ordenes: "M9 4h6v3H9V4ZM9 5.5H6v15h12v-15h-3M9 12h6M9 16h4",
+  admin: "M5 7h14M5 12h14M5 17h14M9 5v4M15 10v4M8 15v4",
   catalogos: "M4 6h16M4 12h16M4 18h10",
   usuarios: "M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-3A3.5 3.5 0 0 0 6 17.5V19M11 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm9 8v-1.2a3 3 0 0 0-2.2-2.9M16 5.2a3 3 0 0 1 0 5.6",
 } as const;
@@ -25,16 +27,21 @@ function Icono({ nombre }: { nombre: Enlace["icono"] }) {
 export function Navegacion({ rol, disposicion }: { rol: Rol; disposicion: "lateral" | "inferior" }) {
   const ruta = usePathname();
 
+  // En el celular no caben seis: Catálogos y Usuarios van juntos en "Admin".
+  const deAdmin: readonly Enlace[] =
+    disposicion === "inferior"
+      ? [{ href: "/admin", etiqueta: "Admin", icono: "admin" }]
+      : [
+          { href: "/admin/catalogos", etiqueta: "Catálogos", icono: "catalogos" },
+          { href: "/admin/usuarios", etiqueta: "Usuarios", icono: "usuarios" },
+        ];
+
   const enlaces: Enlace[] = [
     { href: "/", etiqueta: "Inicio", icono: "inicio" },
     { href: "/registrar", etiqueta: "Registrar", icono: "registrar" },
+    { href: "/ordenes", etiqueta: "Órdenes", icono: "ordenes" },
     { href: "/movimientos", etiqueta: "Movimientos", icono: "movimientos" },
-    ...(rol === "admin"
-      ? ([
-          { href: "/admin/catalogos", etiqueta: "Catálogos", icono: "catalogos" },
-          { href: "/admin/usuarios", etiqueta: "Usuarios", icono: "usuarios" },
-        ] as const)
-      : []),
+    ...(rol === "admin" ? deAdmin : []),
   ];
 
   const activo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));

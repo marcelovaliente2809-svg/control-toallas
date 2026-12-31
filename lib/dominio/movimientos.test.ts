@@ -3,9 +3,9 @@ import { origenesBaja, puedeRevertir, tiposRegistrables, veCostos } from "./movi
 
 describe("matriz de permisos (PLAN.md §3)", () => {
   it("cada rol registra solo lo suyo y nadie registra ajustes", () => {
-    expect(tiposRegistrables("compras")).toEqual(["compra", "baja", "perdida"]);
+    expect(tiposRegistrables("compras")).toEqual(["baja", "perdida"]);
     expect(tiposRegistrables("housekeeping")).toEqual(["entrega", "envio_lavanderia", "retorno", "baja", "perdida"]);
-    expect(tiposRegistrables("admin")).toEqual(["compra", "entrega", "envio_lavanderia", "retorno", "baja", "perdida"]);
+    expect(tiposRegistrables("admin")).toEqual(["entrega", "envio_lavanderia", "retorno", "baja", "perdida"]);
   });
   it("compras solo da de baja desde bodega", () => {
     expect(origenesBaja("compras")).toEqual(["bodega"]);

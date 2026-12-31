@@ -20,8 +20,12 @@ export type Movimiento = {
   origen: Ubicacion | null;
   destino: Ubicacion | null;
   causa_id: string | null;
-  /** v_movimientos lo devuelve en null a housekeeping. */
+  /** El original. v_movimientos lo devuelve en null a housekeeping. */
   costo_unitario: number | null;
+  /** El que vale para montos: el facturado si se corrigió. null a housekeeping. */
+  costo_vigente: number | null;
+  /** Solo en compras recibidas contra una orden. */
+  recepcion_id: string | null;
   proveedor: string | null;
   documento_ref: string | null;
   nota: string | null;
@@ -31,7 +35,7 @@ export type Movimiento = {
   creado_por: string;
 };
 
-function exigir<T>(respuesta: { data: T | null; error: { message: string } | null }): T {
+export function exigir<T>(respuesta: { data: T | null; error: { message: string } | null }): T {
   if (respuesta.error || respuesta.data === null) {
     throw new Error(`No se pudo leer de la base: ${respuesta.error?.message ?? "sin datos"}`);
   }
@@ -84,12 +88,12 @@ export async function leerUsuarios(): Promise<{ id: string; nombre: string }[]> 
 
 export const MOVIMIENTOS_POR_PAGINA = 30;
 
-const COLUMNAS =
-  "id, creado_en, lote_id, tipo, tipo_toalla_id, cantidad, origen, destino, causa_id, costo_unitario, proveedor, documento_ref, nota, fecha_movimiento, revierte_id, revertido_por_id, creado_por";
+export const COLUMNAS_MOVIMIENTO =
+  "id, creado_en, lote_id, tipo, tipo_toalla_id, cantidad, origen, destino, causa_id, costo_unitario, costo_vigente, recepcion_id, proveedor, documento_ref, nota, fecha_movimiento, revierte_id, revertido_por_id, creado_por";
 
 export async function leerMovimientos(filtros: Filtros) {
   const supabase = await crearClienteServidor();
-  let consulta = supabase.from("v_movimientos").select(COLUMNAS);
+  let consulta = supabase.from("v_movimientos").select(COLUMNAS_MOVIMIENTO);
   if (filtros.desde) consulta = consulta.gte("fecha_movimiento", inicioDelDia(filtros.desde));
   if (filtros.hasta) consulta = consulta.lt("fecha_movimiento", inicioDelDia(sumarDias(filtros.hasta, 1)));
   if (filtros.tipo) consulta = consulta.eq("tipo", filtros.tipo);
@@ -114,11 +118,11 @@ export async function leerMovimientos(filtros: Filtros) {
 
 export async function leerMovimiento(id: string): Promise<Movimiento | null> {
   const supabase = await crearClienteServidor();
-  const filas = exigir(await supabase.from("v_movimientos").select(COLUMNAS).eq("id", id)) as Movimiento[];
+  const filas = exigir(await supabase.from("v_movimientos").select(COLUMNAS_MOVIMIENTO).eq("id", id)) as Movimiento[];
   return filas[0] ?? null;
 }
 
 export async function leerLote(loteId: string): Promise<Movimiento[]> {
   const supabase = await crearClienteServidor();
-  return exigir(await supabase.from("v_movimientos").select(COLUMNAS).eq("lote_id", loteId)) as Movimiento[];
+  return exigir(await supabase.from("v_movimientos").select(COLUMNAS_MOVIMIENTO).eq("lote_id", loteId)) as Movimiento[];
 }

@@ -27,8 +27,6 @@ export async function registrarLote(datos: DatosLote): Promise<ResultadoLote> {
     p_fecha: lote.fecha,
     p_causa_id: lote.causa_id,
     p_origen: lote.origen,
-    p_proveedor: lote.proveedor,
-    p_documento_ref: lote.documento_ref,
     p_nota: lote.nota,
   });
   if (error) return { ok: false, error: mensajeDeError(error) };

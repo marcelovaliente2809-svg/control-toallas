@@ -9,8 +9,10 @@ import { TARJETA } from "@/components/estilos";
 import { Etiquetas, rutaDe } from "@/components/FilaMovimiento";
 import { requerirPerfil } from "@/lib/auth/sesion";
 import { leerCausas, leerLote, leerMovimiento, leerTipos, leerUsuarios } from "@/lib/datos/consultas";
+import { leerRecepcion, leerRevisiones } from "@/lib/datos/ordenes";
 import { formatoFechaHora, formatoMoneda } from "@/lib/dominio/formato";
 import { ETIQUETA_TIPO, puedeRevertir, veCostos } from "@/lib/dominio/movimientos";
+import { numeroOrden } from "@/lib/dominio/ordenes";
 import { monto } from "@/lib/dominio/saldos";
 import { FormularioReversion } from "./formulario-reversion";
 
@@ -39,13 +41,23 @@ async function Detalle({ params }: Props) {
   const enlazado = m.revertido_por_id ?? m.revierte_id;
   const otras = lote.filter((x) => x.id !== m.id);
 
+  const recepcion = m.recepcion_id ? await leerRecepcion(m.recepcion_id) : null;
+  // Si compras corrigió el costo al revisar, se muestra el original y el motivo.
+  const corregido = conCostos && m.costo_vigente !== m.costo_unitario;
+  const motivoCosto =
+    corregido && m.recepcion_id
+      ? (await leerRevisiones(m.recepcion_id)).flatMap((r) => r.costos).find((c) => c.tipo_toalla_id === m.tipo_toalla_id)?.motivo
+      : null;
+
   const filas: [string, string | null | undefined][] = [
     ["Toalla", toalla(m.tipo_toalla_id)],
     ["Cantidad", String(m.cantidad)],
     ["Recorrido", rutaDe(m)],
     ["Causa", causas.find((c) => c.id === m.causa_id)?.nombre],
-    ["Costo unitario", conCostos && m.costo_unitario !== null ? formatoMoneda(m.costo_unitario) : null],
-    ["Monto", conCostos && m.costo_unitario !== null ? formatoMoneda(monto(m.cantidad, m.costo_unitario)) : null],
+    ["Costo unitario", conCostos && m.costo_vigente !== null ? formatoMoneda(m.costo_vigente) : null],
+    ["Costo en la orden", corregido && m.costo_unitario !== null ? formatoMoneda(m.costo_unitario) : null],
+    ["Motivo del cambio", motivoCosto],
+    ["Monto", conCostos && m.costo_vigente !== null ? formatoMoneda(monto(m.cantidad, m.costo_vigente)) : null],
     ["Proveedor", m.proveedor],
     ["Documento", m.documento_ref],
     ["Nota", m.nota],
@@ -76,6 +88,14 @@ async function Detalle({ params }: Props) {
           ) : null,
         )}
       </dl>
+
+      {recepcion ? (
+        <Link href={`/ordenes/${recepcion.orden_id}`} className="inline-flex min-h-11 items-center self-start font-medium text-teal-700 underline dark:text-teal-400">
+          Ver la orden {numeroOrden(recepcion.orden_numero)}
+        </Link>
+      ) : m.tipo === "compra" ? (
+        <p className="text-sm text-slate-500">Compra directa (sin orden).</p>
+      ) : null}
 
       {enlazado ? (
         <Link href={`/movimientos/${enlazado}`} className="inline-flex min-h-11 items-center self-start font-medium text-teal-700 underline dark:text-teal-400">

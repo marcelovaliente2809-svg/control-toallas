@@ -23,6 +23,17 @@ describe("armarTablero", () => {
     expect(t.totales).toEqual({ bodega: 70, en_uso: 32, lavanderia: 5 });
     expect(t.total).toBe(107);
   });
+  it("lo en pedido va aparte: no suma al total y muestra el tipo aunque esté desactivado", () => {
+    const conPedido = armarTablero(tipos, filas, new Map([["bano", 40], ["vieja", 6]]));
+    expect(conPedido.total).toBe(107);
+    expect(conPedido.totalEnPedido).toBe(46);
+    expect(conPedido.renglones.map((r) => [r.tipo.id, r.enPedido])).toEqual([
+      ["bano", 40],
+      ["mano", 0],
+      ["vieja", 6],
+      ["resto", 0],
+    ]);
+  });
 });
 
 describe("valorización", () => {

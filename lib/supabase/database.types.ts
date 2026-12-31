@@ -204,6 +204,7 @@ export type Database = {
           nota: string | null
           origen: Database["public"]["Enums"]["ubicacion"] | null
           proveedor: string | null
+          recepcion_id: string | null
           revierte_id: string | null
           tipo: Database["public"]["Enums"]["tipo_movimiento"]
           tipo_toalla_id: string
@@ -224,6 +225,7 @@ export type Database = {
           nota?: string | null
           origen?: Database["public"]["Enums"]["ubicacion"] | null
           proveedor?: string | null
+          recepcion_id?: string | null
           revierte_id?: string | null
           tipo: Database["public"]["Enums"]["tipo_movimiento"]
           tipo_toalla_id: string
@@ -243,6 +245,7 @@ export type Database = {
           nota?: string | null
           origen?: Database["public"]["Enums"]["ubicacion"] | null
           proveedor?: string | null
+          recepcion_id?: string | null
           revierte_id?: string | null
           tipo?: Database["public"]["Enums"]["tipo_movimiento"]
           tipo_toalla_id?: string
@@ -267,6 +270,20 @@ export type Database = {
             columns: ["creado_por"]
             isOneToOne: false
             referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimientos_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "recepciones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimientos_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "v_recepciones"
             referencedColumns: ["id"]
           },
           {
@@ -296,6 +313,165 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_saldos"
             referencedColumns: ["tipo_toalla_id"]
+          },
+        ]
+      }
+      orden_cierres: {
+        Row: {
+          cantidad: number
+          creado_en: string
+          creado_por: string
+          id: string
+          motivo: string
+          orden_id: string
+          tipo_toalla_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cantidad: number
+          creado_en?: string
+          creado_por: string
+          id?: string
+          motivo: string
+          orden_id: string
+          tipo_toalla_id: string
+        }
+        Update: {
+          cantidad?: number
+          creado_en?: string
+          creado_por?: string
+          id?: string
+          motivo?: string
+          orden_id?: string
+          tipo_toalla_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orden_cierres_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_cierres_orden_id_tipo_toalla_id_fkey"
+            columns: ["orden_id", "tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "_orden_lineas_calculo"
+            referencedColumns: ["orden_id", "tipo_toalla_id"]
+          },
+          {
+            foreignKeyName: "orden_cierres_orden_id_tipo_toalla_id_fkey"
+            columns: ["orden_id", "tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "orden_compra_lineas"
+            referencedColumns: ["orden_id", "tipo_toalla_id"]
+          },
+          {
+            foreignKeyName: "orden_cierres_orden_id_tipo_toalla_id_fkey"
+            columns: ["orden_id", "tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "v_orden_lineas"
+            referencedColumns: ["orden_id", "tipo_toalla_id"]
+          },
+        ]
+      }
+      orden_compra_lineas: {
+        Row: {
+          cantidad: number
+          costo_unitario: number
+          creado_en: string
+          id: string
+          orden_id: string
+          tipo_toalla_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cantidad: number
+          costo_unitario: number
+          creado_en?: string
+          id?: string
+          orden_id: string
+          tipo_toalla_id: string
+        }
+        Update: {
+          cantidad?: number
+          costo_unitario?: number
+          creado_en?: string
+          id?: string
+          orden_id?: string
+          tipo_toalla_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orden_compra_lineas_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "ordenes_compra"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "v_ordenes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_toalla"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "v_saldos"
+            referencedColumns: ["tipo_toalla_id"]
+          },
+        ]
+      }
+      ordenes_compra: {
+        Row: {
+          creado_en: string
+          creado_por: string
+          documento_ref: string | null
+          fecha_pedido: string
+          id: string
+          nota: string | null
+          numero: number
+          proveedor: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          creado_en?: string
+          creado_por: string
+          documento_ref?: string | null
+          fecha_pedido: string
+          id?: string
+          nota?: string | null
+          numero?: never
+          proveedor?: string | null
+        }
+        Update: {
+          creado_en?: string
+          creado_por?: string
+          documento_ref?: string | null
+          fecha_pedido?: string
+          id?: string
+          nota?: string | null
+          numero?: never
+          proveedor?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ordenes_compra_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -409,6 +585,175 @@ export type Database = {
         }
         Relationships: []
       }
+      recepcion_revisiones: {
+        Row: {
+          creado_en: string
+          creado_por: string
+          id: string
+          nota: string | null
+          recepcion_id: string
+          resultado: Database["public"]["Enums"]["resultado_revision"]
+          secuencia: number
+        }
+        ComputedFields: never
+        Insert: {
+          creado_en?: string
+          creado_por: string
+          id?: string
+          nota?: string | null
+          recepcion_id: string
+          resultado: Database["public"]["Enums"]["resultado_revision"]
+          secuencia?: never
+        }
+        Update: {
+          creado_en?: string
+          creado_por?: string
+          id?: string
+          nota?: string | null
+          recepcion_id?: string
+          resultado?: Database["public"]["Enums"]["resultado_revision"]
+          secuencia?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recepcion_revisiones_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepcion_revisiones_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "recepciones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepcion_revisiones_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "v_recepciones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recepciones: {
+        Row: {
+          creado_en: string
+          creado_por: string
+          documento_ref: string | null
+          fecha_recepcion: string
+          id: string
+          nota: string | null
+          orden_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          creado_en?: string
+          creado_por: string
+          documento_ref?: string | null
+          fecha_recepcion: string
+          id?: string
+          nota?: string | null
+          orden_id: string
+        }
+        Update: {
+          creado_en?: string
+          creado_por?: string
+          documento_ref?: string | null
+          fecha_recepcion?: string
+          id?: string
+          nota?: string | null
+          orden_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recepciones_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepciones_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "ordenes_compra"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepciones_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "v_ordenes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      revision_costos: {
+        Row: {
+          costo_unitario: number
+          creado_en: string
+          creado_por: string
+          id: string
+          motivo: string
+          revision_id: string
+          secuencia: number
+          tipo_toalla_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          costo_unitario: number
+          creado_en?: string
+          creado_por: string
+          id?: string
+          motivo: string
+          revision_id: string
+          secuencia?: never
+          tipo_toalla_id: string
+        }
+        Update: {
+          costo_unitario?: number
+          creado_en?: string
+          creado_por?: string
+          id?: string
+          motivo?: string
+          revision_id?: string
+          secuencia?: never
+          tipo_toalla_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revision_costos_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revision_costos_revision_id_fkey"
+            columns: ["revision_id"]
+            isOneToOne: false
+            referencedRelation: "recepcion_revisiones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revision_costos_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_toalla"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revision_costos_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "v_saldos"
+            referencedColumns: ["tipo_toalla_id"]
+          },
+        ]
+      }
       tipos_toalla: {
         Row: {
           activo: boolean
@@ -436,12 +781,117 @@ export type Database = {
       }
     }
     Views: {
+      _costos_corregidos: {
+        Row: {
+          costo_unitario: number | null
+          motivo: string | null
+          recepcion_id: string | null
+          tipo_toalla_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "recepcion_revisiones_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "recepciones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepcion_revisiones_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "v_recepciones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revision_costos_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_toalla"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revision_costos_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "v_saldos"
+            referencedColumns: ["tipo_toalla_id"]
+          },
+        ]
+      }
+      _orden_lineas_calculo: {
+        Row: {
+          cantidad: number | null
+          cerrada: number | null
+          costo_unitario: number | null
+          orden_id: string | null
+          pendiente: number | null
+          recibida: number | null
+          tipo_toalla_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "orden_compra_lineas_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "ordenes_compra"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "v_ordenes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_toalla"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "v_saldos"
+            referencedColumns: ["tipo_toalla_id"]
+          },
+        ]
+      }
+      v_en_pedido: {
+        Row: {
+          cantidad: number | null
+          tipo_toalla_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_toalla"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "v_saldos"
+            referencedColumns: ["tipo_toalla_id"]
+          },
+        ]
+      }
       v_movimientos: {
         Row: {
           cantidad: number | null
           causa_id: string | null
           conteo_id: string | null
           costo_unitario: number | null
+          costo_vigente: number | null
           creado_en: string | null
           creado_por: string | null
           destino: Database["public"]["Enums"]["ubicacion"] | null
@@ -452,52 +902,13 @@ export type Database = {
           nota: string | null
           origen: Database["public"]["Enums"]["ubicacion"] | null
           proveedor: string | null
+          recepcion_id: string | null
           revertido_por_id: string | null
           revierte_id: string | null
           tipo: Database["public"]["Enums"]["tipo_movimiento"] | null
           tipo_toalla_id: string | null
         }
         ComputedFields: never
-        Insert: {
-          cantidad?: number | null
-          causa_id?: string | null
-          conteo_id?: string | null
-          costo_unitario?: never
-          creado_en?: string | null
-          creado_por?: string | null
-          destino?: Database["public"]["Enums"]["ubicacion"] | null
-          documento_ref?: string | null
-          fecha_movimiento?: string | null
-          id?: string | null
-          lote_id?: string | null
-          nota?: string | null
-          origen?: Database["public"]["Enums"]["ubicacion"] | null
-          proveedor?: string | null
-          revertido_por_id?: never
-          revierte_id?: string | null
-          tipo?: Database["public"]["Enums"]["tipo_movimiento"] | null
-          tipo_toalla_id?: string | null
-        }
-        Update: {
-          cantidad?: number | null
-          causa_id?: string | null
-          conteo_id?: string | null
-          costo_unitario?: never
-          creado_en?: string | null
-          creado_por?: string | null
-          destino?: Database["public"]["Enums"]["ubicacion"] | null
-          documento_ref?: string | null
-          fecha_movimiento?: string | null
-          id?: string | null
-          lote_id?: string | null
-          nota?: string | null
-          origen?: Database["public"]["Enums"]["ubicacion"] | null
-          proveedor?: string | null
-          revertido_por_id?: never
-          revierte_id?: string | null
-          tipo?: Database["public"]["Enums"]["tipo_movimiento"] | null
-          tipo_toalla_id?: string | null
-        }
         Relationships: [
           {
             foreignKeyName: "movimientos_causa_id_fkey"
@@ -518,6 +929,20 @@ export type Database = {
             columns: ["creado_por"]
             isOneToOne: false
             referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimientos_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "recepciones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimientos_recepcion_id_fkey"
+            columns: ["recepcion_id"]
+            isOneToOne: false
+            referencedRelation: "v_recepciones"
             referencedColumns: ["id"]
           },
           {
@@ -550,6 +975,126 @@ export type Database = {
           },
         ]
       }
+      v_orden_lineas: {
+        Row: {
+          cantidad: number | null
+          cerrada: number | null
+          costo_unitario: number | null
+          orden_id: string | null
+          pendiente: number | null
+          recibida: number | null
+          tipo_toalla_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "orden_compra_lineas_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "ordenes_compra"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "v_ordenes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_toalla"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orden_compra_lineas_tipo_toalla_id_fkey"
+            columns: ["tipo_toalla_id"]
+            isOneToOne: false
+            referencedRelation: "v_saldos"
+            referencedColumns: ["tipo_toalla_id"]
+          },
+        ]
+      }
+      v_ordenes: {
+        Row: {
+          cerrada: number | null
+          creado_en: string | null
+          creado_por: string | null
+          documento_ref: string | null
+          estado: string | null
+          fecha_pedido: string | null
+          id: string | null
+          monto: number | null
+          nota: string | null
+          numero: number | null
+          pedida: number | null
+          pendiente: number | null
+          por_revisar: number | null
+          proveedor: string | null
+          recibida: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "ordenes_compra_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_recepciones: {
+        Row: {
+          creado_en: string | null
+          creado_por: string | null
+          documento_ref: string | null
+          fecha_recepcion: string | null
+          id: string | null
+          nota: string | null
+          orden_id: string | null
+          orden_numero: number | null
+          proveedor: string | null
+          resultado: Database["public"]["Enums"]["resultado_revision"] | null
+          revertida: boolean | null
+          revisado_en: string | null
+          revisado_por: string | null
+          revision_nota: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "recepcion_revisiones_creado_por_fkey"
+            columns: ["revisado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepciones_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepciones_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "ordenes_compra"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recepciones_orden_id_fkey"
+            columns: ["orden_id"]
+            isOneToOne: false
+            referencedRelation: "v_ordenes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_saldos: {
         Row: {
           cantidad: number | null
@@ -574,6 +1119,10 @@ export type Database = {
         }
         Returns: number
       }
+      _validar_fecha_movimiento: {
+        Args: { p_fecha: string; p_rol: Database["public"]["Enums"]["rol"] }
+        Returns: undefined
+      }
       actualizar_perfil: {
         Args: {
           p_activo: boolean
@@ -583,9 +1132,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      cerrar_pendiente: {
+        Args: {
+          p_motivo: string
+          p_orden_id: string
+          p_tipo_toalla_id?: string
+        }
+        Returns: number
+      }
       costo_promedio: {
         Args: { p_fecha?: string; p_tipo_toalla_id: string }
         Returns: number
+      }
+      crear_orden_compra: {
+        Args: {
+          p_documento_ref?: string
+          p_fecha_pedido?: string
+          p_lineas: Json
+          p_nota?: string
+          p_proveedor?: string
+        }
+        Returns: string
       }
       guardar_causa: {
         Args: {
@@ -607,18 +1174,36 @@ export type Database = {
       registrar_lote: {
         Args: {
           p_causa_id?: string
-          p_documento_ref?: string
           p_fecha?: string
           p_lineas: Json
           p_nota?: string
           p_origen?: Database["public"]["Enums"]["ubicacion"]
-          p_proveedor?: string
           p_tipo: Database["public"]["Enums"]["tipo_movimiento"]
+        }
+        Returns: string
+      }
+      registrar_recepcion: {
+        Args: {
+          p_documento_ref?: string
+          p_fecha?: string
+          p_lineas: Json
+          p_nota?: string
+          p_orden_id: string
         }
         Returns: string
       }
       revertir_movimiento: {
         Args: { p_id: string; p_motivo: string }
+        Returns: string
+      }
+      revisar_recepcion: {
+        Args: {
+          p_costos?: Json
+          p_motivo_costo?: string
+          p_nota?: string
+          p_recepcion_id: string
+          p_resultado: Database["public"]["Enums"]["resultado_revision"]
+        }
         Returns: string
       }
       rol_actual: {
@@ -637,6 +1222,7 @@ export type Database = {
     Enums: {
       estado_conteo: "borrador" | "enviado" | "aprobado" | "rechazado"
       naturaleza_historico: "registrado" | "estimado"
+      resultado_revision: "conforme" | "con_novedad"
       rol: "compras" | "housekeeping" | "admin"
       tipo_movimiento:
         | "compra"
@@ -779,6 +1365,7 @@ export const Constants = {
     Enums: {
       estado_conteo: ["borrador", "enviado", "aprobado", "rechazado"],
       naturaleza_historico: ["registrado", "estimado"],
+      resultado_revision: ["conforme", "con_novedad"],
       rol: ["compras", "housekeeping", "admin"],
       tipo_movimiento: [
         "compra",

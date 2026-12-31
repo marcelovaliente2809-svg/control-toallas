@@ -1,5 +1,6 @@
 // Tipos de movimiento, ubicaciones y permisos (PLAN.md §2 y §3).
 // Espejo de las reglas de la base para pintar la UI: la autoridad es registrar_lote().
+// Las compras no se registran aquí: nacen al recibir una orden (lib/dominio/ordenes.ts).
 
 import type { Rol } from "@/lib/dominio/roles";
 
@@ -14,7 +15,6 @@ export const ETIQUETA_UBICACION: Record<Ubicacion, string> = {
 
 /** Los que se pueden registrar a mano. 'ajuste' solo nace de un conteo aprobado. */
 export const TIPOS_REGISTRABLES = [
-  "compra",
   "entrega",
   "envio_lavanderia",
   "retorno",
@@ -23,11 +23,11 @@ export const TIPOS_REGISTRABLES = [
 ] as const;
 export type TipoRegistrable = (typeof TIPOS_REGISTRABLES)[number];
 
-export const TIPOS_MOVIMIENTO = [...TIPOS_REGISTRABLES, "ajuste"] as const;
+export const TIPOS_MOVIMIENTO = ["compra", ...TIPOS_REGISTRABLES, "ajuste"] as const;
 export type TipoMovimiento = (typeof TIPOS_MOVIMIENTO)[number];
 
 export const ETIQUETA_TIPO: Record<TipoMovimiento, string> = {
-  compra: "Compra",
+  compra: "Compra recibida",
   entrega: "Entrega",
   envio_lavanderia: "Envío a lavandería",
   retorno: "Retorno",
@@ -37,7 +37,6 @@ export const ETIQUETA_TIPO: Record<TipoMovimiento, string> = {
 };
 
 export const DESCRIPCION_TIPO: Record<TipoRegistrable, string> = {
-  compra: "Del proveedor a bodega",
   entrega: "De bodega a en uso",
   envio_lavanderia: "De en uso a lavandería",
   retorno: "De lavandería a bodega",
@@ -58,7 +57,6 @@ export function esBajaOPerdida(tipo: TipoMovimiento): tipo is "baja" | "perdida"
 }
 
 const ROLES_POR_TIPO: Record<TipoRegistrable, readonly Rol[]> = {
-  compra: ["compras", "admin"],
   entrega: ["housekeeping", "admin"],
   envio_lavanderia: ["housekeeping", "admin"],
   retorno: ["housekeeping", "admin"],
@@ -76,7 +74,6 @@ export function tiposRegistrables(rol: Rol): TipoRegistrable[] {
 
 /** Origen y destino que fija el tipo. En baja y pérdida el origen lo elige la persona. */
 export const RUTA_TIPO: Record<TipoRegistrable, { origen: Ubicacion | null; destino: Ubicacion | null }> = {
-  compra: { origen: null, destino: "bodega" },
   entrega: { origen: "bodega", destino: "en_uso" },
   envio_lavanderia: { origen: "en_uso", destino: "lavanderia" },
   retorno: { origen: "lavanderia", destino: "bodega" },

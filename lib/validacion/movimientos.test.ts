@@ -24,16 +24,8 @@ describe("esquemaLote", () => {
     expect(falla({ ...entrega, lineas: [{ tipo_toalla_id: id, cantidad: 1.5 }] })).toMatch(/entero/);
     expect(falla({ ...entrega, lineas: [entrega.lineas[0], entrega.lineas[0]] })).toMatch(/repetido/);
   });
-  it("la compra exige costo por línea y acepta coma decimal", () => {
-    const compra: DatosLote = { tipo: "compra", lineas: [{ tipo_toalla_id: id, cantidad: 1, costo_unitario: "12,50" }] };
-    expect(esquemaLote.parse(compra).lineas[0].costo_unitario).toBe("12.50");
-    expect(falla({ tipo: "compra", lineas: [{ tipo_toalla_id: id, cantidad: 1 }] })).toMatch(/Falta el costo/);
-    expect(falla({ ...compra, lineas: [{ tipo_toalla_id: id, cantidad: 1, costo_unitario: "1,234" }] })).toMatch(/costo/);
-    expect(falla({ ...compra, lineas: [{ tipo_toalla_id: id, cantidad: 1, costo_unitario: "-1" }] })).toMatch(/costo/);
-  });
-  it("solo las compras llevan costo y proveedor", () => {
-    expect(falla({ ...entrega, lineas: [{ tipo_toalla_id: id, cantidad: 1, costo_unitario: "5" }] })).toMatch(/Solo las compras/);
-    expect(falla({ ...entrega, proveedor: "Textiles" })).toMatch(/solo aplican a compras/);
+  it("no registra compras: nacen al recibir una orden", () => {
+    expect(esquemaLote.safeParse({ ...entrega, tipo: "compra" }).success).toBe(false);
   });
   it("baja y pérdida exigen origen y causa; los demás no los admiten", () => {
     expect(falla({ ...entrega, tipo: "baja", causa_id: causa })).toMatch(/ubicación/);

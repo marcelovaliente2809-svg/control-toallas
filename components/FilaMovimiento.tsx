@@ -46,8 +46,8 @@ export function FilaMovimiento({ m, toalla, persona, conCostos }: Props) {
           <span className="min-w-0 truncate">
             {rutaDe(m)} · {persona}
           </span>
-          {conCostos && m.costo_unitario !== null ? (
-            <span className="shrink-0">{formatoMoneda(monto(m.cantidad, m.costo_unitario))}</span>
+          {conCostos && m.costo_vigente !== null ? (
+            <span className="shrink-0">{formatoMoneda(monto(m.cantidad, m.costo_vigente))}</span>
           ) : null}
         </span>
       </Link>

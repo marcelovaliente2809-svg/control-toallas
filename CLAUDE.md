@@ -28,6 +28,8 @@ npx supabase gen types typescript --local > lib/supabase/database.types.ts
 - Los ajustes solo se crean al aprobar un conteo (admin). Las bajas y pérdidas siempre llevan causa.
 - `perdidas_historicas` es solo informativo: nunca entra en un saldo.
 - Un movimiento no puede dejar una ubicación en saldo negativo.
+- Una orden de compra nunca suma al saldo. A bodega solo entra lo recibido (`registrar_recepcion`), nunca más de lo pendiente.
+- Un costo no se edita: la corrección es un registro nuevo, con motivo, dentro de una revisión de la recepción.
 - Las reglas se hacen cumplir **en la base de datos** (RLS, CHECK, triggers y RPC). La UI solo las refleja.
 
 ## Convenciones

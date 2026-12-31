@@ -2,7 +2,7 @@
 
 Inventario de toallas de un hotel (compras + housekeeping). Plan completo en [`PLAN.md`](PLAN.md); reglas del proyecto en [`CLAUDE.md`](CLAUDE.md).
 
-**Estado: movimientos.** Login por roles, usuarios, catálogos, registro de movimientos en lotes, lista y detalle con reversión, y tablero de saldos. Falta: conteos, reportes e histórico, recuperación de contraseña y tests e2e.
+**Estado: órdenes de compra.** Login por roles, usuarios, catálogos, órdenes de compra con recepciones parciales y revisión, registro de movimientos en lotes, lista y detalle con reversión, y tablero de saldos con lo que está en pedido. Falta: conteos, reportes e histórico, recuperación de contraseña y tests e2e.
 
 ## Puesta en marcha
 
@@ -55,6 +55,7 @@ Inicia sesión con el admin y crea el resto de usuarios en **Usuarios**.
 
 ## Seguridad en la base (resumen)
 - Los movimientos son de solo inserción: sin privilegios de `INSERT/UPDATE/DELETE` para la API, políticas RLS que los niegan y triggers que bloquean `UPDATE/DELETE/TRUNCATE` incluso a `service_role`.
-- Los movimientos se crean con `registrar_lote()` y se corrigen con `revertir_movimiento()` (solo admin).
-- Housekeeping no ve costos: `costo_unitario` solo sale por `v_movimientos`, que lo oculta según el rol.
+- Los movimientos se crean con `registrar_lote()` y `registrar_recepcion()`, y se corrigen con `revertir_movimiento()` (solo admin).
+- Una orden de compra (`crear_orden_compra()`) no suma al saldo. Las órdenes, recepciones, revisiones, costos corregidos y cierres también son de solo inserción.
+- Housekeeping no ve costos: solo salen por las vistas (`v_movimientos`, `v_ordenes`, `v_orden_lineas`), que los ocultan según el rol, y no puede leer `revision_costos`.
 - Un usuario desactivado (`perfiles.activo = false`) no ve ni escribe nada.

@@ -31,6 +31,12 @@ export function formatoMoneda(monto: number): string {
   return `${monto < 0 ? "-" : ""}$${texto}`;
 }
 
+/** "aaaa-mm-dd" (una fecha sin hora, como la del pedido) -> dd/mm/aaaa, sin convertir zonas. */
+export function formatoDia(dia: string): string {
+  const [anio, mes, d] = dia.split("-");
+  return `${d}/${mes}/${anio}`;
+}
+
 /** dd/mm/aaaa en hora de Panamá. */
 export function formatoFecha(valor: Date | string): string {
   const { dia, mes, anio } = partes(valor);

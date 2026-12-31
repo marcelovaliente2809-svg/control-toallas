@@ -9,7 +9,7 @@ import {
 
 export const CANTIDAD_MAXIMA = 100_000;
 
-const textoOpcional = (max: number) =>
+export const textoOpcional = (max: number) =>
   z
     .string()
     .trim()
@@ -24,37 +24,40 @@ export const costo = z
   .regex(/^\d{1,8}([.,]\d{1,2})?$/, "El costo debe ser un número con hasta 2 decimales, sin separador de miles")
   .transform((v) => v.replace(",", "."));
 
-const linea = z.object({
-  tipo_toalla_id: z.uuid({ error: "Tipo de toalla inválido" }),
-  cantidad: z
+export function cantidad() {
+  return z
     .number({ error: "Cantidad inválida" })
     .int("La cantidad debe ser un número entero")
     .min(1, "La cantidad debe ser mayor que 0")
-    .max(CANTIDAD_MAXIMA, "La cantidad es demasiado grande"),
-  costo_unitario: costo.optional(),
+    .max(CANTIDAD_MAXIMA, "La cantidad es demasiado grande");
+}
+
+/** Valor de un datetime-local (hora de Panamá). Vacío = ahora. */
+export const fechaHoraOpcional = z
+  .string()
+  .optional()
+  .transform((v, ctx) => {
+    if (!v) return undefined;
+    const iso = desdeCampoFechaHora(v);
+    if (!iso) {
+      ctx.addIssue({ code: "custom", message: "Fecha inválida" });
+      return z.NEVER;
+    }
+    return iso;
+  });
+
+const linea = z.object({
+  tipo_toalla_id: z.uuid({ error: "Tipo de toalla inválido" }),
+  cantidad: cantidad(),
 });
 
 export const esquemaLote = z
   .object({
     tipo: z.enum(TIPOS_REGISTRABLES, { error: "Tipo de movimiento inválido" }),
     lineas: z.array(linea).min(1, "Indica la cantidad de al menos un tipo de toalla"),
-    // Vacío = ahora. Si viene, es la hora de Panamá de un datetime-local.
-    fecha: z
-      .string()
-      .optional()
-      .transform((v, ctx) => {
-        if (!v) return undefined;
-        const iso = desdeCampoFechaHora(v);
-        if (!iso) {
-          ctx.addIssue({ code: "custom", message: "Fecha inválida" });
-          return z.NEVER;
-        }
-        return iso;
-      }),
+    fecha: fechaHoraOpcional,
     causa_id: z.uuid({ error: "Causa inválida" }).optional(),
     origen: z.enum(UBICACIONES, { error: "Ubicación inválida" }).optional(),
-    proveedor: textoOpcional(120),
-    documento_ref: textoOpcional(60),
     nota: textoOpcional(500),
   })
   .superRefine((v, ctx) => {
@@ -65,12 +68,6 @@ export const esquemaLote = z
     } else {
       if (v.origen) falla("El origen solo se indica en bajas y pérdidas");
       if (v.causa_id) falla("Solo las bajas y pérdidas llevan causa");
-    }
-    if (v.tipo === "compra") {
-      if (v.lineas.some((l) => l.costo_unitario === undefined)) falla("Falta el costo unitario");
-    } else {
-      if (v.lineas.some((l) => l.costo_unitario !== undefined)) falla("Solo las compras llevan costo");
-      if (v.proveedor || v.documento_ref) falla("El proveedor y el documento solo aplican a compras");
     }
     if (new Set(v.lineas.map((l) => l.tipo_toalla_id)).size !== v.lineas.length) {
       falla("Hay un tipo de toalla repetido");

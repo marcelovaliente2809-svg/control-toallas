@@ -6,12 +6,13 @@ import { UBICACIONES, type Ubicacion } from "@/lib/dominio/movimientos";
 export type TipoToalla = { id: string; nombre: string; orden: number; activo: boolean };
 export type FilaSaldo = { tipo_toalla_id: string; ubicacion: Ubicacion; cantidad: number };
 export type Cantidades = Record<Ubicacion, number>;
-export type SaldoDeTipo = { tipo: TipoToalla; cantidades: Cantidades; total: number };
+/** `enPedido` es lo ordenado que no ha llegado: va aparte, nunca suma al total ni al valor. */
+export type SaldoDeTipo = { tipo: TipoToalla; cantidades: Cantidades; total: number; enPedido: number };
 
 const enCero = (): Cantidades => ({ bodega: 0, en_uso: 0, lavanderia: 0 });
 
-/** Un renglón por tipo, en su orden. Los desactivados solo salen si aún tienen toallas. */
-export function armarTablero(tipos: TipoToalla[], filas: FilaSaldo[]) {
+/** Un renglón por tipo, en su orden. Los desactivados solo salen si aún tienen toallas o algo en pedido. */
+export function armarTablero(tipos: TipoToalla[], filas: FilaSaldo[], enPedido: ReadonlyMap<string, number> = new Map()) {
   const porTipo = new Map<string, Cantidades>();
   for (const fila of filas) {
     const cantidades = porTipo.get(fila.tipo_toalla_id) ?? enCero();
@@ -24,12 +25,18 @@ export function armarTablero(tipos: TipoToalla[], filas: FilaSaldo[]) {
   for (const tipo of [...tipos].sort((a, b) => a.orden - b.orden || a.nombre.localeCompare(b.nombre, "es"))) {
     const cantidades = porTipo.get(tipo.id) ?? enCero();
     const hayToallas = UBICACIONES.some((u) => cantidades[u] !== 0);
-    if (!tipo.activo && !hayToallas) continue;
+    const pedido = enPedido.get(tipo.id) ?? 0;
+    if (!tipo.activo && !hayToallas && pedido === 0) continue;
     for (const u of UBICACIONES) totales[u] += cantidades[u];
-    renglones.push({ tipo, cantidades, total: UBICACIONES.reduce((s, u) => s + cantidades[u], 0) });
+    renglones.push({ tipo, cantidades, total: UBICACIONES.reduce((s, u) => s + cantidades[u], 0), enPedido: pedido });
   }
 
-  return { renglones, totales, total: UBICACIONES.reduce((s, u) => s + totales[u], 0) };
+  return {
+    renglones,
+    totales,
+    total: UBICACIONES.reduce((s, u) => s + totales[u], 0),
+    totalEnPedido: renglones.reduce((s, r) => s + r.enPedido, 0),
+  };
 }
 
 /** cantidad × costo, sumando en centavos para no arrastrar errores de coma flotante. */

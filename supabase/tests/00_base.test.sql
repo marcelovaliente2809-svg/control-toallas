@@ -25,12 +25,27 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 set local role authenticated;
 
 select lives_ok($$
-  select public.registrar_lote('compra',
+  select public.crear_orden_compra(
     jsonb_build_array(jsonb_build_object(
       'tipo_toalla_id', (select id from public.tipos_toalla where nombre = 'Toalla de baño'),
       'cantidad', 100, 'costo_unitario', 5)),
-    null, null, null, 'Textiles SA', 'F-001')
-$$, 'compras registra una compra');
+    null, 'Textiles SA', 'F-001')
+$$, 'compras crea una orden de compra');
+
+-- El stock entra cuando housekeeping registra lo recibido
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', true);
+set local role authenticated;
+select lives_ok($$
+  select public.registrar_recepcion(
+    (select id from public.ordenes_compra),
+    jsonb_build_array(jsonb_build_object(
+      'tipo_toalla_id', (select id from public.tipos_toalla where nombre = 'Toalla de baño'),
+      'cantidad', 100)))
+$$, 'housekeeping registra lo recibido');
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}', true);
+set local role authenticated;
 
 select throws_ok($$
   select public.registrar_lote('entrega',
@@ -49,9 +64,9 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 set local role authenticated;
 
 select throws_ok($$
-  select public.registrar_lote('compra',
+  select public.crear_orden_compra(
     jsonb_build_array(jsonb_build_object('tipo_toalla_id', (select id from public.tipos_toalla where nombre = 'Toalla de baño'), 'cantidad', 1, 'costo_unitario', 5)))
-$$, '42501', null, 'housekeeping no puede registrar compras');
+$$, '42501', null, 'housekeeping no puede crear órdenes de compra');
 
 select lives_ok($$
   select public.registrar_lote('entrega',
